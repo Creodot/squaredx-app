@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const channels = [
-  { label: "Book a call", href: site.bookingUrl, text: "Pick a time that suits you" },
+  { label: "Book a demo", href: site.bookingUrl, text: "Pick a time that suits you" },
   { label: "LinkedIn", href: site.linkedin, text: "Squared X" },
 ];
 
@@ -33,7 +33,7 @@ export default function ContactPage() {
       <CtaRow className="mt-9" />
 
       <Stage texture="d" className="mt-16 sm:mt-20">
-        <AppWindow title="Book a call" meta="20 minutes" className="mx-auto max-w-[560px]">
+        <AppWindow title="Book a demo" meta="20 minutes" className="mx-auto max-w-[560px]">
           <dl className="divide-y divide-white/[0.06]">
             {channels.map((c) => (
               <div key={c.label} className="flex items-center justify-between gap-6 px-5 py-4">

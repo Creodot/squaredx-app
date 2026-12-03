@@ -33,7 +33,7 @@ export function SiteFooter() {
           <ul className="space-y-3 text-sm text-muted">
             <li>
               <a href={site.bookingUrl} target="_blank" rel="noopener" className="hover:text-fg">
-                Book a call
+                Book a demo
               </a>
             </li>
             <li>

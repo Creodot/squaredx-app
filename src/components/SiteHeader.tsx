@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { BookButton, Container } from "./ui";
-import { nav } from "@/lib/site";
+import { headerNav } from "@/lib/site";
 
 export function SiteHeader() {
   return (
@@ -19,7 +19,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm text-muted">
-            {nav.map((n) => (
+            {headerNav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="transition-colors hover:text-fg">
                   {n.label}
@@ -43,7 +43,7 @@ export function SiteHeader() {
             </summary>
             <nav aria-label="Mobile" className="absolute right-0 mt-3 w-60 rounded-2xl border border-line bg-panel p-2 shadow-2xl">
               <ul className="text-[15px]">
-                {nav.map((n) => (
+                {headerNav.map((n) => (
                   <li key={n.href}>
                     <Link href={n.href} className="block rounded-xl px-4 py-3 text-fg hover:bg-panel-2">
                       {n.label}

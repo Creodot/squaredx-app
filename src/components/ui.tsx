@@ -31,7 +31,7 @@ export function BookButton({
       rel="noopener"
       className={`group inline-flex items-center gap-2 rounded-full bg-fg font-medium text-bg transition-colors hover:bg-white ${pad} ${className}`}
     >
-      Book a call
+      Book a demo
       <svg
         aria-hidden
         viewBox="0 0 16 16"
@@ -68,7 +68,6 @@ export function TextLink({
   );
 }
 
-/** Primary call to action with the secondary link to the method page beside it. */
 export function CtaRow({ className }: { className: string }) {
   return (
     <div className={`flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7 ${className}`}>
@@ -78,22 +77,21 @@ export function CtaRow({ className }: { className: string }) {
   );
 }
 
-/** Large section index and label, e.g. "01 The four questions". */
 export function IndexLabel({ index, label }: { index: string; label: string }) {
   return (
-    <p className="flex gap-3 text-[1.5rem] leading-none tracking-[-0.01em] sm:text-[1.75rem]">
+    <p className="flex gap-3 text-[1.75rem] leading-none tracking-[-0.02em] sm:text-[2.25rem]">
       <span className="num text-faint">{index}</span>
       <span className="text-fg">{label}</span>
     </p>
   );
 }
 
-/** Polar-style section: large index + label, a headline, body copy, then full-width visuals. */
 export function Section({
   id,
   index,
   label,
   title,
+  subtitle,
   children,
   visual,
 }: {
@@ -101,29 +99,32 @@ export function Section({
   index: string;
   label: string;
   title: ReactNode;
+  subtitle?: ReactNode;
   children?: ReactNode;
   visual?: ReactNode;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
       <Container className="py-24 sm:py-32">
-        <IndexLabel index={index} label={label} />
-        <div className="mt-14 max-w-[46rem] sm:mt-20">
-          <h2
-            id={`${id}-title`}
-            className="balance text-[1.75rem] leading-[1.15] font-normal tracking-[-0.02em] text-fg sm:text-[2.25rem]"
-          >
-            {title}
-          </h2>
-          {children}
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <IndexLabel index={index} label={label} />
+          <div>
+            <h2
+              id={`${id}-title`}
+              className="balance text-[1.75rem] leading-[1.2] font-normal tracking-[-0.02em] sm:text-[2.25rem]"
+            >
+              <span className="block text-fg">{title}</span>
+              {subtitle ? <span className="block text-muted">{subtitle}</span> : null}
+            </h2>
+            {children}
+          </div>
         </div>
-        {visual ? <div className="mt-14 sm:mt-20">{visual}</div> : null}
+        {visual ? <div className="mt-16 sm:mt-24">{visual}</div> : null}
       </Container>
     </section>
   );
 }
 
-/** Placeholder for figures that are not signed off. Renders the bracket visibly. */
 export function Tbc({ children }: { children: ReactNode }) {
   return (
     <span className="tbc" title="Unconfirmed figure. Do not ship until signed off.">
