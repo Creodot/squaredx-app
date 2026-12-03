@@ -19,7 +19,7 @@ const knee = 40;
 
 export function DepthCurve() {
   return (
-    <figure className="my-12 rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <figure className="rounded-xl border border-white/10 bg-[#0e0e10]/95 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] sm:p-6">
       <div className="mb-3 flex items-center justify-between gap-3 text-xs">
         <span className="text-muted">Volume response by discount depth · one product, one market</span>
         <span className="rounded-full border border-warn/40 px-2.5 py-0.5 tracking-wide text-warn uppercase">

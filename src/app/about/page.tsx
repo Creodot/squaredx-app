@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Container, CtaRow } from "@/components/ui";
+import { HeroCards } from "@/components/HeroVisual";
+import { BracketCard } from "@/components/art/Cards";
+import { Container, CtaRow, IndexLabel } from "@/components/ui";
 
 export const ensureStatic = "navigation";
 
@@ -18,49 +20,59 @@ export const metadata: Metadata = {
 
 const points = [
   {
+    art: "measure",
     title: "Retail first",
     body: "We work on one question: which promotions and prices make money, product by product and market by market.",
   },
   {
+    art: "choose",
     title: "Answers, not a platform",
     body: "You get the products to promote, the mechanic and the depth, for whatever the season is for.",
   },
   {
+    art: "lands",
     title: "Inside your environment",
     body: "The measurement runs where your data already lives. Registered Databricks partner.",
   },
   {
+    art: "approve",
     title: "Checkable",
     body: "Your finance team approves the method in week one, and every figure traces back to the data it came from.",
   },
-];
+] as const;
 
 export default function AboutPage() {
   return (
     <>
-      <Container className="py-16 sm:py-24">
-        <p className="text-[15px] text-muted">About</p>
-        <h1 className="balance mt-4 max-w-[22ch] text-[2.5rem] leading-[1.06] tracking-[-0.03em] text-fg sm:text-[3.5rem]">
-          We work out what your next calendar should run
-        </h1>
-        <p className="balance mt-6 max-w-[36rem] text-lg leading-relaxed text-muted sm:text-xl">
-          Squared X works with retailers who run hundreds of products across more than one country,
-          and want every promotion and price to earn its place.
-        </p>
+      <Container className="grid gap-12 pt-16 pb-24 sm:pt-24 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <IndexLabel index="00" label="About" />
+          <h1 className="balance mt-14 max-w-[22ch] text-[2.5rem] leading-[1.06] tracking-[-0.03em] text-fg sm:text-[3.5rem]">
+            We work out what your next calendar should run
+          </h1>
+          <p className="balance mt-6 max-w-[36rem] text-lg leading-relaxed text-muted sm:text-[1.375rem] sm:leading-[1.45]">
+            Squared X works with retailers who run hundreds of products across more than one
+            country, and want every promotion and price to earn its place.
+          </p>
+          <CtaRow className="mt-9" />
+        </div>
+        <div className="h-[380px] lg:col-span-5">
+          <HeroCards />
+        </div>
       </Container>
 
       <section aria-label="How we work" className="border-t border-line">
-        <Container className="py-16 sm:py-20">
-          <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <Container className="py-24 sm:py-32">
+          <IndexLabel index="01" label="How we work" />
+          <ul className="mt-14 grid gap-4 sm:mt-20 sm:grid-cols-2 sm:gap-5">
             {points.map((p, i) => (
-              <li key={p.title} className="bg-bg p-6 sm:p-8">
-                <span className="num text-sm text-faint">0{i + 1}</span>
-                <h2 className="mt-5 text-xl text-fg">{p.title}</h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{p.body}</p>
+              <li key={p.title}>
+                <BracketCard index={`0${i + 1}`} art={p.art} title={p.title}>
+                  {p.body}
+                </BracketCard>
               </li>
             ))}
           </ul>
-          <CtaRow className="mt-12" />
         </Container>
       </section>
     </>

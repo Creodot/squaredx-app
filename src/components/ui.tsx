@@ -78,39 +78,46 @@ export function CtaRow({ className }: { className: string }) {
   );
 }
 
-/** Polar-style section: number + label on the left, headline and body on the right. */
+/** Large section index and label, e.g. "01 The four questions". */
+export function IndexLabel({ index, label }: { index: string; label: string }) {
+  return (
+    <p className="flex gap-3 text-[1.5rem] leading-none tracking-[-0.01em] sm:text-[1.75rem]">
+      <span className="num text-faint">{index}</span>
+      <span className="text-fg">{label}</span>
+    </p>
+  );
+}
+
+/** Polar-style section: large index + label, a headline, body copy, then full-width visuals. */
 export function Section({
   id,
   index,
   label,
   title,
   children,
-  aside,
+  visual,
 }: {
-  id?: string;
+  id: string;
   index: string;
   label: string;
   title: ReactNode;
   children?: ReactNode;
-  aside?: ReactNode;
+  visual?: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="border-t border-line">
-      <Container className="grid gap-8 py-20 md:grid-cols-12 md:gap-10 md:py-28">
-        <p className="flex gap-4 text-[15px] text-muted md:col-span-4">
-          <span className="num text-faint">{index}</span>
-          <span>{label}</span>
-        </p>
-        <div className="md:col-span-8">
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
+      <Container className="py-24 sm:py-32">
+        <IndexLabel index={index} label={label} />
+        <div className="mt-14 max-w-[46rem] sm:mt-20">
           <h2
-            id={id ? `${id}-title` : undefined}
-            className="balance text-[2rem] leading-[1.1] font-normal tracking-[-0.02em] text-fg sm:text-[2.75rem]"
+            id={`${id}-title`}
+            className="balance text-[1.75rem] leading-[1.15] font-normal tracking-[-0.02em] text-fg sm:text-[2.25rem]"
           >
             {title}
           </h2>
           {children}
         </div>
-        {aside ? <div className="md:col-span-12">{aside}</div> : null}
+        {visual ? <div className="mt-14 sm:mt-20">{visual}</div> : null}
       </Container>
     </section>
   );

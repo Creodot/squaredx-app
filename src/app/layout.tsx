@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const title = "Squared X | Promotion and pricing decisions for retailers";
+const title = "Find the margin. Decide in days. Hold it every season. | Squared X";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

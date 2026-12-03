@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { DepthCurve } from "@/components/DepthCurve";
+import { BracketCard } from "@/components/art/Cards";
+import { Stage } from "@/components/art/Stage";
 import { BookButton, Container } from "@/components/ui";
 
 export const ensureStatic = "navigation";
@@ -21,6 +23,13 @@ const toc = [
   ["three-answers", "Three different right answers"],
   ["hard", "What makes this hard"],
   ["checking", "How you know we did it right"],
+] as const;
+
+const hard = [
+  { art: "dial", lead: "Nothing is ever fully off.", body: "Something is always promoted, so there is no clean before and after. We treat depth as a dial, not a switch." },
+  { art: "drift", lead: "Prices drift.", body: "A discount only counts against what the customer expects to pay, so we build a reference price from your trading history, not the list price." },
+  { art: "markdown", lead: "Markdowns are not promotions.", body: "Clearing the end of a line is a different thing. Treating them alike makes every promotion look worse than it was." },
+  { art: "stockout", lead: "Stockouts hide demand.", body: "A promotion that sold out looks weaker than it was. We account for that instead of reading sales as demand." },
 ] as const;
 
 export default function MethodPage() {
@@ -47,6 +56,11 @@ export default function MethodPage() {
           How we decide what you should run
         </h1>
 
+        <p className="mt-5 flex gap-3 text-[1.5rem] leading-none tracking-[-0.01em] text-faint sm:text-[1.75rem]">
+          <span className="num">00</span>
+          <span className="text-muted">The method</span>
+        </p>
+
         <div className="prose-method mt-10">
           <h2 id="uplift">What uplift leaves out</h2>
           <p>
@@ -70,7 +84,13 @@ export default function MethodPage() {
             nothing. In most ranges, several lines are discounted past the point where volume stops
             responding.
           </p>
-          <DepthCurve />
+        </div>
+        <Stage texture="a" className="my-12" innerClassName="lg:py-14">
+          <div className="mx-auto max-w-[760px]">
+            <DepthCurve />
+          </div>
+        </Stage>
+        <div className="prose-method">
           <p>The same measurement tells you where your everyday prices are costing you volume.</p>
 
           <h2 id="choosing">Choosing what to run next</h2>
@@ -100,24 +120,21 @@ export default function MethodPage() {
             another, which is why a single recommendation from a report is never enough.
           </p>
 
+        </div>
+        <ThreeAnswers />
+        <div className="prose-method">
           <h2 id="hard">What makes this hard, and how we handle it</h2>
-          <p>
-            <strong>Nothing is ever fully off.</strong> Something is always promoted, so there is no
-            clean before and after. We treat depth as a dial, not a switch.
-          </p>
-          <p>
-            <strong>Prices drift.</strong> A discount only counts against what the customer expects
-            to pay, so we build a reference price from your trading history, not the list price.
-          </p>
-          <p>
-            <strong>Markdowns are not promotions.</strong> Clearing the end of a line is a different
-            thing. Treating them alike makes every promotion look worse than it was.
-          </p>
-          <p>
-            <strong>Stockouts hide demand.</strong> A promotion that sold out looks weaker than it
-            was. We account for that instead of reading sales as demand.
-          </p>
-
+        </div>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {hard.map((h, i) => (
+            <li key={h.lead}>
+              <BracketCard index={`0${i + 1}`} art={h.art} title={h.lead}>
+                {h.body}
+              </BracketCard>
+            </li>
+          ))}
+        </ul>
+        <div className="prose-method">
           <h2 id="checking">How you know we did it right</h2>
           <p>Your finance team approves the method in week one, before any analysis runs.</p>
           <p>
@@ -136,5 +153,32 @@ export default function MethodPage() {
         </div>
       </article>
     </Container>
+  );
+}
+
+// Illustrative: the same range, three objectives, three different plans.
+function ThreeAnswers() {
+  const plans = [
+    { goal: "Revenue", lines: "31", depths: "14 at 30%, 11 at 40%, 6 at 50%", outcome: "£2.6M" },
+    { goal: "Margin", lines: "18", depths: "12 at 30%, 6 at 40%", outcome: "£840k" },
+    { goal: "Clear stock", lines: "24", depths: "16 at 40%, 8 on 3 for 2", outcome: "92%" },
+  ];
+  return (
+    <figure className="my-12">
+      <ul className="grid gap-3 sm:grid-cols-3">
+        {plans.map((p) => (
+          <li key={p.goal} className="flex flex-col rounded-xl border border-line bg-panel p-5">
+            <span className="text-sm text-muted">{p.goal}</span>
+            <span className="num mt-6 text-[2.75rem] leading-none tracking-[-0.03em] text-fg">{p.lines}</span>
+            <span className="mt-1 text-sm text-faint">products</span>
+            <span className="num mt-4 text-sm text-muted">{p.depths}</span>
+            <span className="num mt-auto pt-6 text-xl text-accent">{p.outcome}</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mt-3 text-xs tracking-wide text-faint uppercase">
+        Spring · Beauty · 240 products · Illustrative figures
+      </figcaption>
+    </figure>
   );
 }

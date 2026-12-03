@@ -12,7 +12,7 @@ export function SiteFooter() {
             <Logo className="h-5 w-auto" />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
-            Promotion and pricing decisions for multi-market retailers.
+            Find the margin. Decide in days. Hold it every season.
           </p>
         </div>
         <nav aria-label="Footer" className="md:col-span-3">
@@ -43,6 +43,9 @@ export function SiteFooter() {
             </li>
           </ul>
         </div>
+      </Container>
+      <Container aria-hidden className="pb-10">
+        <Logo className="h-auto w-full text-white/[0.06]" />
       </Container>
       <Container className="flex flex-col gap-2 border-t border-line py-6 text-xs text-faint sm:flex-row sm:justify-between">
         <p>© 2026 Squared X</p>

@@ -33,7 +33,7 @@ export default function OpengraphImage() {
           <span>Hold it every season.</span>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#9a9aa2" }}>
-          Promotion and pricing decisions for multi-market retailers
+          We tell you which promotions and prices make money across your whole range.
         </div>
       </div>
     ),
