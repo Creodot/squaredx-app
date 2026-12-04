@@ -20,22 +20,22 @@ export const metadata: Metadata = {
 
 const points = [
   {
-    art: "measure",
+    art: "retail",
     title: "Retail first",
     body: "We work on one question: which promotions and prices make money, product by product and market by market.",
   },
   {
-    art: "choose",
+    art: "answers",
     title: "Answers, not a platform",
     body: "You get the products to promote, the mechanic and the depth, for whatever the season is for.",
   },
   {
-    art: "lands",
+    art: "inside",
     title: "Inside your environment",
     body: "The measurement runs where your data already lives. Registered Databricks partner.",
   },
   {
-    art: "approve",
+    art: "checkable",
     title: "Checkable",
     body: "Your finance team approves the method in week one, and every figure traces back to the data it came from.",
   },

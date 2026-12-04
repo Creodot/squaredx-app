@@ -12,7 +12,7 @@ const capabilities = [
   { art: "shift", title: "Stop paying for sales you'd make anyway", text: "Did that promotion lift sales, or move them?", href: "/how-we-measure-it#uplift" },
   { art: "margin", title: "See what each promotion really made you", text: "What did it do to margin?", href: "/how-we-measure-it#three-answers" },
   { art: "volume", title: "Find the prices that cost you volume", text: "Where is pricing holding back volume?", href: "/how-we-measure-it" },
-  { art: "choose", title: "Know what to run before anyone asks", text: "Which products, which mechanic, which depth next?", href: "/how-we-measure-it#choosing" },
+  { art: "shortlist", title: "Know what to run before anyone asks", text: "Which products, which mechanic, which depth next?", href: "/how-we-measure-it#choosing" },
   { art: "lands", title: "Get answers where your team already plans", text: "Will your team actually use it?", href: "/#what-you-get" },
 ] as const;
 
@@ -112,7 +112,7 @@ export default function Home() {
                 Which products should go on promotion next, which mechanic, how deep, and what each
                 option would do to revenue, margin and stock.
               </ArtTile>
-              <ArtTile art="choose" title="It chooses" href="/how-we-measure-it#choosing">
+              <ArtTile art="levers" title="It chooses" href="/how-we-measure-it#choosing">
                 More combinations than any team can look through. We work them out and surface only
                 the winning ones.
               </ArtTile>
@@ -143,17 +143,17 @@ export default function Home() {
         visual={
           <ol className="grid gap-4 sm:gap-5 lg:grid-cols-3">
             <li>
-              <BracketCard index="01" art="margin" title="Protect margin." href="/how-we-measure-it#depth">
+              <BracketCard index="01" art="protect" title="Protect margin." href="/how-we-measure-it#depth">
                 Cut the depth that buys nothing and keep the promotions that pay.
               </BracketCard>
             </li>
             <li>
-              <BracketCard index="02" art="volume" title="Grow revenue." href="/how-we-measure-it#uplift">
+              <BracketCard index="02" art="grow" title="Grow revenue." href="/how-we-measure-it#uplift">
                 Promote what really adds sales, and find the everyday prices that cost you volume.
               </BracketCard>
             </li>
             <li>
-              <BracketCard index="03" art="stockout" title="Clear stock." href="/how-we-measure-it#three-answers">
+              <BracketCard index="03" art="clear" title="Clear stock." href="/how-we-measure-it#three-answers">
                 The products, the mechanic and the depth that move it, often from a shorter list.
               </BracketCard>
             </li>

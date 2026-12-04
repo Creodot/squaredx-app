@@ -22,3 +22,5 @@ function pathTag({ d, evenOdd }: LogoPath): string {
 
 // Raw SVG string for the OG image.
 export const logoSvg = `<svg width="422" height="90" viewBox="0 0 422 90" fill="none" xmlns="http://www.w3.org/2000/svg">${logoPaths.map(pathTag).join("")}</svg>`;
+
+export const logoMark = logoPaths[7].d;
