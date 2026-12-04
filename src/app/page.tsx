@@ -1,5 +1,6 @@
 import { ArtTile, BracketCard, CarouselCard } from "@/components/art/Cards";
-import { AppWindow, FlowTexture, Stage } from "@/components/art/Stage";
+import { CalendarGrid } from "@/components/art/CalendarGrid";
+import { AppWindow, Stage } from "@/components/art/Stage";
 import { Carousel } from "@/components/Carousel";
 import { HeroApp, HeroCards } from "@/components/HeroVisual";
 import { PlanningRow } from "@/components/PlanningRow";
@@ -191,9 +192,10 @@ export default function Home() {
       </Section>
 
       <section aria-labelledby="close-title" className="relative isolate overflow-hidden border-t border-line">
-        <FlowTexture
-          texture="d"
-          className="opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]"
+        <CalendarGrid className="[mask-image:radial-gradient(ellipse_50%_50%_at_center,black_35%,transparent_100%)]" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_36rem_16rem_at_center,rgba(11,11,12,0.92),rgba(11,11,12,0))]"
         />
         <Container className="flex flex-col items-center py-36 text-center sm:py-48">
           <h2
