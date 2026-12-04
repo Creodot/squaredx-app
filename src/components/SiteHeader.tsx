@@ -14,7 +14,7 @@ export function SiteHeader() {
       </a>
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link href="/" aria-label="Squared X, home" className="shrink-0 text-fg">
-          <Logo className="h-[18px] w-auto" />
+          <Logo className="h-[22px] w-auto" />
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">

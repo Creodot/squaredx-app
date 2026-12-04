@@ -5,7 +5,7 @@ import { nav, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line">
+    <footer className="sticky bottom-0 z-0 bg-[#080809]">
       <Container className="grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-6">
           <Link href="/" aria-label="Squared X, home" className="inline-block text-fg">

@@ -11,6 +11,11 @@ export const ink = {
   warn: "#f0c27a",
 } as const;
 
+export const io = "cubic-bezier(.65,0,.35,1)";
+export const out = "cubic-bezier(.16,1,.3,1)";
+
+export const products = ["Hydrating serum 30ml", "Matte lipstick range", "SPF 50 face fluid", "Night cream 50ml"] as const;
+
 export const font = {
   sans: "var(--font-sans)",
   serif: "var(--font-serif)",
