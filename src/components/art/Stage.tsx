@@ -1,36 +1,18 @@
 import { logoMark } from "@/lib/logo-svg";
 import type { ReactNode } from "react";
 
-type Texture = "a" | "b" | "c" | "d";
-
-function FlowTexture({ texture, className }: { texture: Texture; className: string }) {
-  return (
-    <div
-      aria-hidden
-      className={`absolute inset-0 -z-10 bg-cover bg-center ${className}`}
-      style={{ backgroundImage: `url(/art/flow-${texture}.svg)` }}
-    />
-  );
-}
-
 export function Stage({
-  texture,
   children,
   className = "",
   innerClassName = "",
 }: {
-  texture: Texture;
   children: ReactNode;
   className?: string;
   innerClassName?: string;
 }) {
   return (
-    <div className={`relative isolate overflow-hidden rounded-2xl border border-line bg-panel ${className}`}>
-      <FlowTexture texture={texture} className="opacity-90" />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(11,11,12,0.75)_100%)]"
-      />
+    <div className={`relative isolate overflow-hidden rounded-2xl border border-line bg-bg ${className}`}>
+      <div aria-hidden className="dot-field pointer-events-none absolute inset-0 -z-10" />
       <div className={`relative px-4 py-10 sm:px-10 sm:py-16 lg:px-16 lg:py-20 ${innerClassName}`}>{children}</div>
     </div>
   );

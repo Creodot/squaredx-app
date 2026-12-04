@@ -296,7 +296,7 @@ function Board() {
 export function HeroApp() {
   return (
     <div aria-hidden className="relative overflow-y-clip">
-      <FitScale width={1180} height={860} shown={0.8}>
+      <FitScale width={1180} height={860} shown={0.68}>
         <div
           className={`flex h-[860px] overflow-hidden rounded-[28px] border-[1.5px] border-white/15 bg-[#181818] p-2 ${appType}`}
         >
@@ -304,7 +304,7 @@ export function HeroApp() {
           <Board />
         </div>
       </FitScale>
-      <div className="pointer-events-none absolute -inset-x-5 bottom-0 sm:-inset-x-8 h-3/5 bg-[linear-gradient(to_bottom,transparent,#0b0b0c_85%)]" />
+      <div className="pointer-events-none absolute -inset-x-5 bottom-0 h-2/5 sm:-inset-x-8 bg-[linear-gradient(to_bottom,transparent,#0b0b0c_90%)]" />
     </div>
   );
 }
@@ -452,6 +452,85 @@ export function HeroCards() {
       <div aria-hidden className={appType}>
         <Explorer className="absolute inset-x-4 top-4 h-[min(360px,calc(100%-32px))] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]" />
         <Scenario className="absolute right-4 bottom-4 w-[216px] shadow-[0_40px_80px_-16px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.04)]" />
+      </div>
+    </div>
+  );
+}
+
+const saved = [
+  { n: 1, id: "#mix031", best: true, margin: "152k", pct: "42%", sales: "371k", split: "48%", date: "3 Mar" },
+  { n: 2, id: "#mix030", best: false, margin: "141k", pct: "45%", sales: "318k", split: "39%", date: "2 Mar" },
+] as const;
+
+function SavedCard({ s }: { s: (typeof saved)[number] }) {
+  return (
+    <section className={`flex flex-col gap-3 p-4 ${panel}`}>
+      <div className="flex items-center justify-between">
+        <p className="flex items-center gap-2 text-[14px] font-semibold">
+          <span className={`font-normal tabular-nums ${muted}`}>{s.n}</span>
+          {s.id}
+          {s.best && <span className="rounded-md bg-[#2f2f2f] px-1.5 py-0.5 text-[11px] font-medium text-[#ececec]/80">Best</span>}
+        </p>
+        <Icon name="arrow" className={`size-3.5 ${muted}`} />
+      </div>
+      <p className={`flex items-baseline gap-2 text-[13px] ${muted}`}>
+        <span className="text-[26px] leading-none font-medium tracking-[-0.02em] text-[#ececec] tabular-nums">{s.margin}</span>
+        margin
+      </p>
+      <div className="flex h-1.5 gap-0.5 overflow-hidden rounded opacity-90">
+        <span style={{ width: s.split, backgroundColor: skincare }} />
+        <span className="flex-1" style={{ backgroundColor: lip }} />
+      </div>
+      <p className={`flex justify-between text-[12px] tabular-nums ${muted}`}>
+        <span>{s.date}</span>
+        <span>
+          {s.sales} net sales · <span className="text-[#ececec]">{s.pct}</span>
+        </span>
+      </p>
+      {s.best && <span className={`h-8 w-full justify-center text-[13px] ${pill}`}>Push live</span>}
+    </section>
+  );
+}
+
+export function ScenarioPage() {
+  return (
+    <div aria-hidden className={`overflow-hidden rounded-[22px] border-[1.5px] border-white/15 bg-[#181818] p-4 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)] sm:p-6 ${appType}`}>
+      <div className="flex items-center gap-3">
+        <Icon name="chevron" className={`size-4 rotate-90 ${muted}`} />
+        <div>
+          <p className="text-[19px] font-semibold tracking-[-0.01em]">Spring skincare</p>
+          <p className={`text-[12.5px] ${muted}`}>ARE, SAU · 1–7 May</p>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-[12.5px]">
+        <span className="rounded-full bg-[#2f2f2f] px-3 py-1">All</span>
+        {series.map((s) => (
+          <span key={s.name} className="flex items-center gap-1.5 px-2 py-1">
+            <span className="size-2 rounded-full" style={{ backgroundColor: s.color }} />
+            {s.name}
+          </span>
+        ))}
+      </div>
+      <Explorer className="mt-4 h-[300px] sm:h-[340px]" />
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <Scenario className="h-full" />
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <p className="text-[14px] font-semibold">
+              Saved scenarios <span className={`font-normal ${muted}`}>· 2</span>
+            </p>
+            <span className="flex gap-1 text-[12px]">
+              <span className="rounded-lg bg-[#2f2f2f] px-2.5 py-1">Margin</span>
+              <span className={`px-2.5 py-1 ${muted}`}>Margin %</span>
+              <span className={`hidden px-2.5 py-1 sm:inline ${muted}`}>Net sales</span>
+            </span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {saved.map((s) => (
+              <SavedCard key={s.id} s={s} />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -5,8 +5,7 @@ import { ArtTile, BracketCard, CarouselCard } from "@/components/art/Cards";
 import { CalendarGrid } from "@/components/art/CalendarGrid";
 import { Mark, Stage } from "@/components/art/Stage";
 import { Carousel } from "@/components/Carousel";
-import { HeroApp } from "@/components/HeroVisual";
-import { PlanningRow } from "@/components/PlanningRow";
+import { HeroApp, ScenarioPage } from "@/components/HeroVisual";
 import { BookButton, Container, Section, Tbc } from "@/components/ui";
 
 export const ensureStatic = "navigation";
@@ -58,7 +57,7 @@ export default function Home() {
           </div>
         </Container>
 
-        <Container className="pb-24 sm:pb-32">
+        <Container className="pb-12 sm:pb-16">
           <HeroApp />
         </Container>
       </section>
@@ -80,10 +79,9 @@ export default function Home() {
         subtitle="in the app your team plans in"
         visual={
           <>
-            <Stage texture="a" innerClassName="lg:py-24">
-              <div className="relative mx-auto max-w-[920px]">
-                <AgentNote className="mb-5 max-w-[360px] lg:-ml-10" />
-                <PlanningRow />
+            <Stage innerClassName="lg:py-24">
+              <div className="mx-auto max-w-[920px]">
+                <ScenarioPage />
               </div>
             </Stage>
             <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
@@ -155,7 +153,7 @@ export default function Home() {
         }
         subtitle="in margin you are giving away"
         visual={
-          <Stage texture="c">
+          <Stage>
             <TraceCard />
           </Stage>
         }
@@ -198,23 +196,6 @@ export default function Home() {
 
 const appSurface = "[font-family:-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] text-[#ececec]";
 
-function AgentNote({ className }: { className: string }) {
-  return (
-    <div className={`rounded-2xl border border-[#2b2b2b] bg-[#222222] p-4 pb-3.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.9)] ${appSurface} ${className}`}>
-      <div className="flex items-center justify-between text-[11px] text-[#9a9a9a]">
-        <span className="flex items-center gap-2 text-[13px] font-medium text-[#ececec]">
-          <Mark className="size-3.5" />
-          Nobody asked
-        </span>
-        <span className="tabular-nums">06:02</span>
-      </div>
-      <p className="mt-2 text-[14px] leading-relaxed">
-        Spring calendar opens Monday. Of 240 beauty lines, 18 are worth promoting. Margin plan ready.
-      </p>
-    </div>
-  );
-}
-
 function Glyph({ d, className = "" }: { d: string; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={`size-3 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] ${className}`}>
@@ -229,8 +210,8 @@ function TraceCard() {
   return (
     <div className={`mx-auto max-w-[760px] overflow-hidden rounded-[20px] border border-[#2b2b2b] bg-[#181818] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)] ${appSurface}`}>
       <div className="flex items-center justify-between gap-3 border-b border-[#2b2b2b] px-4 py-3 sm:px-6">
-        <span className="text-[14px] font-semibold tracking-[-0.01em]">The working</span>
-        <span className="truncate text-[11px] text-[#9a9a9a]">Spring · Beauty · Margin</span>
+        <span className="truncate text-[15px] font-semibold tracking-[-0.01em]">Why is margin £840k better than last spring&apos;s plan?</span>
+        <span aria-hidden className="text-[#9a9a9a]">···</span>
       </div>
       <div className="space-y-5 px-4 py-5 sm:px-8 sm:py-7">
         <div className="flex justify-end">
@@ -238,31 +219,37 @@ function TraceCard() {
             Why is margin £840k better than last spring&apos;s plan?
           </p>
         </div>
-        <div className="text-[15px] leading-relaxed">
-          <p className="font-semibold">Margin better than last spring&apos;s plan</p>
-          <p className="mt-1 text-[2.5rem] leading-none font-semibold tracking-[-0.03em] text-accent tabular-nums sm:text-[3rem]">£840k</p>
-          <div className="mt-4 overflow-hidden rounded-xl border border-[#2b2b2b]">
-            <table className="w-full text-[13px]">
+        <div className="space-y-1.5 text-[15px] leading-relaxed">
+          <p className="font-semibold">Spring · Beauty · Margin</p>
+          <p>
+            <strong className="font-semibold">£840k</strong> margin better than last spring&apos;s plan.
+          </p>
+          <div className="my-2 overflow-x-auto rounded-lg border border-[#2b2b2b]">
+            <table className="w-full border-collapse text-[13px]">
+              <thead className="bg-white/[0.04] text-left">
+                <tr className="border-b border-[#2b2b2b]">
+                  <th className="px-3 py-1.5 font-medium">Driver</th>
+                  <th className="hidden px-3 py-1.5 font-medium sm:table-cell">Source</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Amount</th>
+                </tr>
+              </thead>
               <tbody>
                 {traceRows.map(({ label, value, source }) => (
                   <tr key={label} className="border-b border-[#2b2b2b] last:border-0">
-                    <td className="px-3 py-2 align-top">
-                      {label}
-                      <span className="mt-0.5 block text-[12px] text-[#9a9a9a]">↳ {source}</span>
-                    </td>
-                    <td className="px-3 py-2 text-right align-top whitespace-nowrap tabular-nums">{value}</td>
+                    <td className="px-3 py-1.5 align-top">{label}</td>
+                    <td className="hidden px-3 py-1.5 align-top text-[#9a9a9a] sm:table-cell">{source}</td>
+                    <td className="px-3 py-1.5 text-right align-top whitespace-nowrap tabular-nums">{value}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <blockquote className="mt-4 border-l-2 border-warn/70 pl-3">
-            <span className="font-semibold text-warn">Fragrance: no depth recommendation.</span>{" "}
-            <span className="text-[#9a9a9a]">Depth never varied, so there is nothing to measure it against.</span>
-          </blockquote>
-          <p className="mt-3 text-[#9a9a9a] italic">Illustrative figures</p>
+          <p>
+            <strong className="font-semibold">Fragrance: no depth recommendation.</strong> Depth never varied, so there is nothing to measure it against.
+          </p>
+          <p className="italic">Illustrative figures.</p>
         </div>
-        <div aria-hidden className="-mt-3 flex items-center gap-2 text-[11px] text-[#9a9a9a]/70">
+        <div aria-hidden className="-mt-2 flex items-center gap-2 text-[11px] text-[#9a9a9a]/70">
           <Mark className="size-3 text-[#ececec]/60" />
           <span className="flex items-center gap-1 px-1.5 py-1">
             <Glyph d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" />

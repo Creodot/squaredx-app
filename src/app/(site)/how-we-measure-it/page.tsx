@@ -89,7 +89,7 @@ export default function MethodPage() {
             responding.
           </p>
         </div>
-        <Stage texture="a" className="my-12" innerClassName="lg:py-14">
+        <Stage className="my-12" innerClassName="lg:py-14">
           <div className="mx-auto max-w-[760px]">
             <DepthCurve />
           </div>

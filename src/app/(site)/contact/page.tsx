@@ -32,7 +32,7 @@ export default function ContactPage() {
       </p>
       <CtaRow className="mt-9" />
 
-      <Stage texture="d" className="mt-16 sm:mt-20">
+      <Stage className="mt-16 sm:mt-20">
         <AppWindow title="Book a demo" meta="20 minutes" className="mx-auto max-w-[560px]">
           <dl className="divide-y divide-white/[0.06]">
             {channels.map((c) => (
