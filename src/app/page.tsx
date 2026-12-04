@@ -13,7 +13,7 @@ const capabilities = [
   { art: "margin", title: "See what each promotion really made you", text: "What did it do to margin?", href: "/how-we-measure-it#three-answers" },
   { art: "volume", title: "Find the prices that cost you volume", text: "Where is pricing holding back volume?", href: "/how-we-measure-it" },
   { art: "choose", title: "Know what to run before anyone asks", text: "Which products, which mechanic, which depth next?", href: "/how-we-measure-it#choosing" },
-  { art: "lands", title: "Get answers where your team already plans", text: "Will your team actually use it?", href: "/#how-it-works" },
+  { art: "lands", title: "Get answers where your team already plans", text: "Will your team actually use it?", href: "/#what-you-get" },
 ] as const;
 
 const traceRows = [
@@ -135,26 +135,26 @@ export default function Home() {
       </Section>
 
       <Section
-        id="how-it-works"
+        id="use-cases"
         index="02"
-        label="How it works"
-        title="Three steps"
+        label="Use cases"
+        title="Three different right answers"
+        subtitle="depending on what the season is for"
         visual={
           <ol className="grid gap-4 sm:gap-5 lg:grid-cols-3">
             <li>
-              <BracketCard index="01" art="approve" title="Your finance team approves the method.">
-                Week one, before any analysis. No disputed numbers later.
+              <BracketCard index="01" art="margin" title="Protect margin." href="/how-we-measure-it#depth">
+                Cut the depth that buys nothing and keep the promotions that pay.
               </BracketCard>
             </li>
             <li>
-              <BracketCard index="02" art="baseline" title="We measure what would have sold anyway.">
-                Every promotion and price across your range, against a baseline built from your own
-                history. It runs inside your environment — your data does not leave.
+              <BracketCard index="02" art="volume" title="Grow revenue." href="/how-we-measure-it#uplift">
+                Promote what really adds sales, and find the everyday prices that cost you volume.
               </BracketCard>
             </li>
             <li>
-              <BracketCard index="03" art="lands" title="The answers land in the app.">
-                Your team plans against them, every calendar.
+              <BracketCard index="03" art="stockout" title="Clear stock." href="/how-we-measure-it#three-answers">
+                The products, the mechanic and the depth that move it, often from a shorter list.
               </BracketCard>
             </li>
           </ol>

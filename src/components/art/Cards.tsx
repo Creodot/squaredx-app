@@ -7,22 +7,25 @@ export function BracketCard({
   index,
   art,
   title,
+  href,
   children,
 }: {
   index: string;
   art: ArtName;
   title: ReactNode;
+  href?: string;
   children: ReactNode;
 }) {
   return (
-    <div className="group relative flex aspect-[4/5] flex-col border border-line p-5 transition-colors hover:border-line-strong sm:aspect-square sm:p-6">
+    <div className="group relative flex h-full flex-col border border-line p-5 transition-colors hover:border-line-strong sm:p-6">
       <Corners />
       <span className="num font-mono text-xs text-faint">{index}</span>
-      <div className="flex flex-1 items-center justify-center py-4">
+      <div className="flex min-h-[240px] flex-1 items-center justify-center py-4">
         <DitherArt name={art} className="h-auto w-[72%] max-w-[280px] opacity-90 transition-opacity group-hover:opacity-100" />
       </div>
       <h3 className="balance text-lg leading-snug text-fg">{title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{children}</p>
+      {href && <LearnMore href={href} className="mt-auto pt-4" />}
     </div>
   );
 }
@@ -52,12 +55,7 @@ export function ArtTile({
       </div>
       <h3 className="mt-6 text-xl text-fg">{title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{children}</p>
-      <Link href={href} className="group mt-4 inline-flex items-center gap-1.5 text-[15px] text-fg">
-        Learn more
-        <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-          →
-        </span>
-      </Link>
+      <LearnMore href={href} className="group mt-4" />
     </div>
   );
 }
@@ -88,6 +86,17 @@ export function CarouselCard({
         />
       </Link>
     </li>
+  );
+}
+
+function LearnMore({ href, className }: { href: string; className: string }) {
+  return (
+    <Link href={href} className={`${className} inline-flex items-center gap-1.5 text-[15px] text-fg`}>
+      Learn more
+      <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+        →
+      </span>
+    </Link>
   );
 }
 

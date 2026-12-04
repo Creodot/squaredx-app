@@ -10,7 +10,7 @@ export const site = {
 
 export const headerNav = [
   { href: "/#what-you-get", label: "Product" },
-  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#use-cases", label: "Use cases" },
   { href: "/#proof", label: "Results" },
   { href: "/how-we-measure-it", label: "Method" },
   { href: "/about", label: "Company" },
