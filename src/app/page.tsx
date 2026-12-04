@@ -1,8 +1,8 @@
 import { ArtTile, BracketCard, CarouselCard } from "@/components/art/Cards";
 import { CalendarGrid } from "@/components/art/CalendarGrid";
-import { AppWindow, Stage } from "@/components/art/Stage";
+import { Mark, Stage } from "@/components/art/Stage";
 import { Carousel } from "@/components/Carousel";
-import { HeroApp, HeroCards } from "@/components/HeroVisual";
+import { HeroApp } from "@/components/HeroVisual";
 import { PlanningRow } from "@/components/PlanningRow";
 import { BookButton, Container, Section, Tbc } from "@/components/ui";
 
@@ -36,47 +36,18 @@ export default function Home() {
             <span className="block text-muted">Decide in days.</span>
             <span className="block text-muted">Hold it every season.</span>
           </h1>
-          <BookButton className="mt-10" />
-        </Container>
-
-        <Container className="pb-24 sm:pb-32">
-          <div className="grid gap-4 lg:grid-cols-12 lg:gap-4">
-            <div className="h-[380px] sm:h-[540px] lg:col-span-5">
-              <HeroApp />
-            </div>
-            <div className="hidden h-[540px] sm:block lg:col-span-4">
-              <HeroCards />
-            </div>
-            <div className="flex flex-col justify-center gap-12 pt-6 lg:col-span-3 lg:pt-0 lg:pl-6">
-              <p className="text-[1.5rem] leading-[1.25] tracking-[-0.02em] sm:text-[1.75rem]">
-                <span className="text-fg">We tell you which promotions and prices make money</span>{" "}
-                <span className="text-muted">
-                  across your whole range, and put the answers where your team plans.
-                </span>
-              </p>
-              <div>
-                <p className="text-[15px] text-muted">Optimise for</p>
-                <ul className="mt-3 space-y-1.5 text-[17px] text-fg">
-                  <li>Revenue</li>
-                  <li>Margin</li>
-                  <li>Clear stock</li>
-                </ul>
-              </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
+            <BookButton />
+            <div id="proof" className="flex flex-col gap-2.5 sm:items-end">
+              <p className="text-[11px] tracking-[0.08em] text-faint">PARTNERS</p>
+              <Partners />
             </div>
           </div>
         </Container>
-      </section>
 
-      <section id="proof" aria-label="Proof">
-        <Container className="pt-4 pb-24 sm:pb-32">
-          <div className="flex flex-col gap-4 border-y border-line py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
-            <p className="text-[17px] leading-relaxed text-muted sm:text-lg">
-              <span className="text-fg">
-                <Tbc>£200M</Tbc> delivered
-              </span>{" "}
-              for a large fashion marketplace
-            </p>
-            <Partners />
+        <Container className="pb-24 sm:pb-32">
+          <div className="h-[250px] sm:h-[480px] lg:h-[640px]">
+            <HeroApp />
           </div>
         </Container>
       </section>
@@ -214,50 +185,84 @@ export default function Home() {
   );
 }
 
+const appSurface = "[font-family:-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] text-[#ececec]";
+
 function AgentNote({ className }: { className: string }) {
   return (
-    <div className={`rounded-xl border border-white/15 bg-[#151518]/95 p-4 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.9)] backdrop-blur ${className}`}>
-      <div className="flex items-center justify-between text-[11px] text-faint">
-        <span className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-accent" />
+    <div className={`rounded-2xl border border-[#2b2b2b] bg-[#222222] p-4 pb-3.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.9)] ${appSurface} ${className}`}>
+      <div className="flex items-center justify-between text-[11px] text-[#9a9a9a]">
+        <span className="flex items-center gap-2 text-[13px] font-medium text-[#ececec]">
+          <Mark className="size-3.5" />
           Nobody asked
         </span>
-        <span className="num">06:02</span>
+        <span className="tabular-nums">06:02</span>
       </div>
-      <p className="mt-2 text-[14px] leading-relaxed text-fg">
+      <p className="mt-2 text-[14px] leading-relaxed">
         Spring calendar opens Monday. Of 240 beauty lines, 18 are worth promoting. Margin plan ready.
       </p>
     </div>
   );
 }
 
+function Glyph({ d, className = "" }: { d: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={`size-3 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] ${className}`}>
+      <path d={d} />
+    </svg>
+  );
+}
+
+const thumb = "M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z";
+
 function TraceCard() {
   return (
-    <AppWindow title="The working" meta="Spring · Beauty · Margin" className="mx-auto max-w-[760px]">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 px-5 pt-6 pb-5">
-        <span className="text-muted">Margin better than last spring&apos;s plan</span>
-        <span className="num text-[2.5rem] leading-none tracking-[-0.03em] text-accent sm:text-[3rem]">£840k</span>
+    <div className={`mx-auto max-w-[760px] overflow-hidden rounded-[20px] border border-[#2b2b2b] bg-[#181818] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)] ${appSurface}`}>
+      <div className="flex items-center justify-between gap-3 border-b border-[#2b2b2b] px-4 py-3 sm:px-6">
+        <span className="text-[14px] font-semibold tracking-[-0.01em]">The working</span>
+        <span className="truncate text-[11px] text-[#9a9a9a]">Spring · Beauty · Margin</span>
       </div>
-      <ul className="divide-y divide-white/[0.06] border-t border-white/[0.06] text-[14px]">
-        {traceRows.map(({ label, value, source }) => (
-          <li key={label} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[1fr_auto] sm:gap-6">
-            <span className="text-fg">{label}</span>
-            <span className="num text-fg sm:text-right">{value}</span>
-            <span className="text-xs text-faint sm:col-span-2">↳ {source}</span>
-          </li>
-        ))}
-        <li className="flex gap-3 bg-warn/[0.06] px-5 py-4">
-          <span aria-hidden className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-warn/60 text-[10px] text-warn">
-            !
+      <div className="space-y-5 px-4 py-5 sm:px-8 sm:py-7">
+        <div className="flex justify-end">
+          <p className="max-w-[85%] rounded-[20px] bg-[#2f2f2f] px-4 py-2.5 text-[15px] leading-[1.55] sm:max-w-[75%]">
+            Why is margin £840k better than last spring&apos;s plan?
+          </p>
+        </div>
+        <div className="text-[15px] leading-relaxed">
+          <p className="font-semibold">Margin better than last spring&apos;s plan</p>
+          <p className="mt-1 text-[2.5rem] leading-none font-semibold tracking-[-0.03em] text-accent tabular-nums sm:text-[3rem]">£840k</p>
+          <div className="mt-4 overflow-hidden rounded-xl border border-[#2b2b2b]">
+            <table className="w-full text-[13px]">
+              <tbody>
+                {traceRows.map(({ label, value, source }) => (
+                  <tr key={label} className="border-b border-[#2b2b2b] last:border-0">
+                    <td className="px-3 py-2 align-top">
+                      {label}
+                      <span className="mt-0.5 block text-[12px] text-[#9a9a9a]">↳ {source}</span>
+                    </td>
+                    <td className="px-3 py-2 text-right align-top whitespace-nowrap tabular-nums">{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <blockquote className="mt-4 border-l-2 border-warn/70 pl-3">
+            <span className="font-semibold text-warn">Fragrance: no depth recommendation.</span>{" "}
+            <span className="text-[#9a9a9a]">Depth never varied, so there is nothing to measure it against.</span>
+          </blockquote>
+          <p className="mt-3 text-[#9a9a9a] italic">Illustrative figures</p>
+        </div>
+        <div aria-hidden className="-mt-3 flex items-center gap-2 text-[11px] text-[#9a9a9a]/70">
+          <Mark className="size-3 text-[#ececec]/60" />
+          <span className="flex items-center gap-1 px-1.5 py-1">
+            <Glyph d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" />
+            Copy
           </span>
-          <span>
-            <span className="text-fg">Fragrance: no depth recommendation.</span>{" "}
-            <span className="text-muted">Depth never varied, so there is nothing to measure it against.</span>
-          </span>
-        </li>
-      </ul>
-      <p className="px-5 py-3 text-[11px] tracking-wide text-faint uppercase">Illustrative figures</p>
-    </AppWindow>
+          <Glyph d={thumb} />
+          <Glyph d={thumb} className="-scale-y-100" />
+          <span className="px-1.5 py-1">Pin this question</span>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -287,7 +292,6 @@ function Partners() {
           <span className="font-semibold tracking-[-0.01em] text-fg">{p.name}</span>
         </span>
       ))}
-      <span>partners</span>
     </span>
   );
 }

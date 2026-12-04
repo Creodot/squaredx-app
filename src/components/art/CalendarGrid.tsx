@@ -20,22 +20,36 @@ function cellOpacity(lit: boolean, v: number): number {
   return v > 0.82 ? 0.07 : 0.03;
 }
 
+function twinkle(lit: boolean, t: number) {
+  if (lit && t > 0.55) return { peak: 0.62, duration: 3 + t * 3 };
+  if (!lit && t > 0.86) return { peak: 0.22, duration: 4 + t * 4 };
+  return null;
+}
+
 const cells = Array.from({ length: cols * rows }, (_, i) => {
   const c = Math.floor(i / rows);
   const v = noise(i + 1);
   const lit = windows.some(([a, b]) => c >= a && c <= b);
+  const base = cellOpacity(lit, v);
+  const flash = twinkle(lit, noise(i + 101));
   return {
     x: c * step,
     y: (i % rows) * step,
-    opacity: Number(cellOpacity(lit, v).toFixed(2)),
-    pulse: lit && v > 0.9,
+    opacity: Number((flash ? flash.peak : base).toFixed(2)),
+    style: flash
+      ? {
+          opacity: base / flash.peak,
+          animationDuration: `${flash.duration.toFixed(2)}s`,
+          animationDelay: `${(-noise(i + 7) * flash.duration).toFixed(2)}s`,
+        }
+      : undefined,
   };
 });
 
 const css = `
-.cal-pulse { animation: cal-pulse 4.8s cubic-bezier(.65,0,.35,1) infinite both; }
-@keyframes cal-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-@media (prefers-reduced-motion: reduce) { .cal-pulse { animation: none; } }
+.cal-tw { animation: cal-tw 5s cubic-bezier(.65,0,.35,1) infinite both; }
+@keyframes cal-tw { 0%, 62%, 100% { opacity: 0.25; } 74% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cal-tw { animation: none; } }
 `;
 
 export function CalendarGrid({ className }: { className: string }) {
@@ -54,12 +68,8 @@ export function CalendarGrid({ className }: { className: string }) {
         {cells.map((cell, i) => (
           <rect
             key={i}
-            className={cell.pulse ? "cal-pulse" : undefined}
-            style={
-              cell.pulse
-                ? { animationDelay: `${-noise(i + 7) * 4.8}s` }
-                : undefined
-            }
+            className={cell.style ? "cal-tw" : undefined}
+            style={cell.style}
             x={cell.x}
             y={cell.y}
             width={size}
