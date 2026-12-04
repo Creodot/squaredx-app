@@ -26,25 +26,41 @@ function twinkle(lit: boolean, t: number) {
   return null;
 }
 
-const cells = Array.from({ length: cols * rows }, (_, i) => {
+const all = Array.from({ length: cols * rows }, (_, i) => {
   const c = Math.floor(i / rows);
   const v = noise(i + 1);
   const lit = windows.some(([a, b]) => c >= a && c <= b);
-  const base = cellOpacity(lit, v);
-  const flash = twinkle(lit, noise(i + 101));
-  return {
-    x: c * step,
-    y: (i % rows) * step,
-    opacity: Number((flash ? flash.peak : base).toFixed(2)),
-    style: flash
-      ? {
-          opacity: base / flash.peak,
-          animationDuration: `${flash.duration.toFixed(2)}s`,
-          animationDelay: `${(-noise(i + 7) * flash.duration).toFixed(2)}s`,
-        }
-      : undefined,
-  };
+  return { i, x: c * step, y: (i % rows) * step, base: cellOpacity(lit, v), flash: twinkle(lit, noise(i + 101)) };
 });
+
+const cells = all.flatMap(({ i, x, y, base, flash }) =>
+  flash
+    ? [
+        {
+          x,
+          y,
+          opacity: flash.peak,
+          style: {
+            opacity: base / flash.peak,
+            animationDuration: `${flash.duration.toFixed(2)}s`,
+            animationDelay: `${(-noise(i + 7) * flash.duration).toFixed(2)}s`,
+          },
+        },
+      ]
+    : [],
+);
+
+const edge = size - 8;
+const layers = Array.from(
+  Map.groupBy(
+    all.filter((cell) => !cell.flash),
+    (cell) => (Math.round(cell.base * 50) / 50).toFixed(2),
+  ),
+  ([opacity, group]) => ({
+    opacity,
+    d: group.map(({ x, y }) => `M${x + 4} ${y}h${edge}a4 4 0 0 1 4 4v${edge}a4 4 0 0 1-4 4h-${edge}a4 4 0 0 1-4-4v-${edge}a4 4 0 0 1 4-4z`).join(""),
+  }),
+);
 
 const css = `
 .cal-tw { animation: cal-tw 5s cubic-bezier(.65,0,.35,1) infinite both; }
@@ -65,10 +81,13 @@ export function CalendarGrid({ className }: { className: string }) {
         className="absolute top-1/2 left-1/2 max-w-none -translate-1/2"
       >
         <style>{css}</style>
+        {layers.map((layer) => (
+          <path key={layer.opacity} d={layer.d} fill="#ffffff" fillOpacity={layer.opacity} />
+        ))}
         {cells.map((cell, i) => (
           <rect
             key={i}
-            className={cell.style ? "cal-tw" : undefined}
+            className="cal-tw"
             style={cell.style}
             x={cell.x}
             y={cell.y}

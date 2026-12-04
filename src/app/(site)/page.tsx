@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/JsonLd";
+import { site } from "@/lib/site";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { ArtTile, BracketCard, CarouselCard } from "@/components/art/Cards";
 import { CalendarGrid } from "@/components/art/CalendarGrid";
 import { Mark, Stage } from "@/components/art/Stage";
@@ -7,6 +10,15 @@ import { PlanningRow } from "@/components/PlanningRow";
 import { BookButton, Container, Section, Tbc } from "@/components/ui";
 
 export const ensureStatic = "navigation";
+
+const page = {
+  title: "Promotion and pricing optimisation for retailers",
+  social: "Find the margin. Decide in days. Hold it every season.",
+  description: site.description,
+  path: "/",
+};
+
+export const metadata = pageMetadata(page);
 
 const capabilities = [
   { art: "depth", title: "Stop discounting deeper than you need", text: "Would 40% have sold the same as 50%?", href: "/how-we-measure-it#depth" },
@@ -26,6 +38,7 @@ const traceRows = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={pageJsonLd(page)} />
       <section aria-labelledby="hero-title">
         <Container className="pt-16 pb-14 sm:pt-24 sm:pb-20">
           <h1
@@ -38,7 +51,7 @@ export default function Home() {
           </h1>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
             <BookButton />
-            <div id="proof" className="flex flex-col gap-2.5 sm:items-end">
+            <div className="flex flex-col gap-2.5 sm:items-end">
               <p className="text-[11px] tracking-[0.08em] text-faint">PARTNERS</p>
               <Partners />
             </div>
@@ -46,9 +59,7 @@ export default function Home() {
         </Container>
 
         <Container className="pb-24 sm:pb-32">
-          <div className="h-[250px] sm:h-[480px] lg:h-[640px]">
-            <HeroApp />
-          </div>
+          <HeroApp />
         </Container>
       </section>
 
@@ -286,7 +297,7 @@ function Partners() {
     <span className="inline-flex shrink-0 items-center gap-5 text-[15px] whitespace-nowrap text-muted">
       {partners.map((p) => (
         <span key={p.name} className="inline-flex items-center gap-2">
-          <svg role="img" aria-label={p.label} viewBox="0 0 24 24" className={`size-5 ${p.fill}`}>
+          <svg aria-hidden viewBox="0 0 24 24" className={`size-5 ${p.fill}`}>
             <path d={p.path} />
           </svg>
           <span className="font-semibold tracking-[-0.01em] text-fg">{p.name}</span>

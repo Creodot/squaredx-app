@@ -1,14 +1,24 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Container } from "./ui";
 
 export function Carousel({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   const track = useRef<HTMLUListElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const step = (dir: number) => {
     const el = track.current;
     const card = el?.firstElementChild;
-    if (el && card) el.scrollBy({ left: dir * card.clientWidth, behavior: "smooth" });
+    if (el && card) el.scrollBy({ left: dir * card.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   return (
     <section aria-labelledby="carousel-title" className="border-t border-line pt-24 sm:pt-32">
@@ -35,6 +45,7 @@ export function Carousel({ title, subtitle, children }: { title: string; subtitl
       </Container>
       <ul
         ref={track}
+        data-paused={visible ? undefined : ""}
         className="mt-14 flex snap-x snap-mandatory overflow-x-auto border-y border-line px-5 [scrollbar-width:none] sm:mt-20 sm:px-[max(2rem,calc((100vw-1200px)/2+2rem))] sm:scroll-px-[max(2rem,calc((100vw-1200px)/2+2rem))]"
       >
         {children}

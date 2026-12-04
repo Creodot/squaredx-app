@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { DepthCurve } from "@/components/DepthCurve";
 import { BracketCard } from "@/components/art/Cards";
 import { Stage } from "@/components/art/Stage";
@@ -9,12 +10,14 @@ export const ensureStatic = "navigation";
 const description =
   "How we measure the real effect of every promotion and price, find the right discount depth, and choose what to run next for revenue, margin or clearing stock.";
 
-export const metadata: Metadata = {
-  title: "How we measure it",
+const page = {
+  title: "How we measure promotion and price effects",
+  social: "How we decide what you should run",
   description,
-  alternates: { canonical: "/how-we-measure-it" },
-  openGraph: { title: "How we decide what you should run | Squared X", description, url: "/how-we-measure-it" },
+  path: "/how-we-measure-it",
 };
+
+export const metadata = pageMetadata(page);
 
 const toc = [
   ["uplift", "What uplift leaves out"],
@@ -35,6 +38,7 @@ const hard = [
 export default function MethodPage() {
   return (
     <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12">
+      <JsonLd data={pageJsonLd(page)} />
       <aside className="lg:col-span-3">
         <nav aria-label="On this page" className="lg:sticky lg:top-28">
           <p className="mb-4 text-sm text-faint">On this page</p>
@@ -156,7 +160,6 @@ export default function MethodPage() {
   );
 }
 
-// Illustrative: the same range, three objectives, three different plans.
 function ThreeAnswers() {
   const plans = [
     { goal: "Revenue", lines: "31", depths: "14 at 30%, 11 at 40%, 6 at 50%", outcome: "£2.6M" },

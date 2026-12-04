@@ -6,7 +6,7 @@ import { markShape, peakAccent, peakShape, randoms, ringShape, tagShape } from "
 
 export type DotStyle = "glow" | "pixel";
 
-const vertex = /* glsl */ `
+const vertex = `
   attribute vec3 aP0;
   attribute vec3 aP1;
   attribute vec3 aP2;
@@ -66,7 +66,7 @@ const vertex = /* glsl */ `
   }
 `;
 
-const fragment = /* glsl */ `
+const fragment = `
   uniform float uPixel;
   uniform vec3 uColor;
   uniform vec3 uAccent;
@@ -86,10 +86,6 @@ const fragment = /* glsl */ `
   }
 `;
 
-/**
- * A single cloud of dots that morphs between four forms as `progress` goes 0 → 3:
- * the Squared X mark, the margin peak, a price tag, and the season ring.
- */
 export function DotScene({
   progress,
   style = "glow",

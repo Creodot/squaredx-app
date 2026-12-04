@@ -1,4 +1,4 @@
-export const COUNT = 16384;
+const COUNT = 16384;
 
 type Rng = () => number;
 
@@ -33,7 +33,6 @@ const MARK_RECTS = [
   [405.067, 53.0833, 421.234, 69.25],
 ] as const;
 
-/** The Squared X mark as a two-layer grid of dots. */
 export function markShape() {
   const scale = 3.4 / 64.2;
   const step = 0.62;
@@ -52,7 +51,6 @@ export function markShape() {
   }, 1);
 }
 
-/** The margin surface: a landscape of outcomes with one clear peak. */
 export function peakShape() {
   const side = Math.sqrt(COUNT);
   return fill((r, i) => {
@@ -67,7 +65,6 @@ export function peakShape() {
   }, 2);
 }
 
-/** How much of the "answer" accent each dot carries in the peak form. */
 export function peakAccent(peak: Float32Array) {
   const out = new Float32Array(COUNT);
   for (let i = 0; i < COUNT; i++) out[i] = Math.min(1, Math.max(0, (peak[i * 3 + 1] - 0.55) / 0.6));
@@ -81,7 +78,6 @@ function inTag(x: number, y: number) {
   return (body || nose) && !hole;
 }
 
-/** A swing price tag on its string. */
 export function tagShape() {
   const tilt = -0.32;
   const c = Math.cos(tilt);
@@ -104,7 +100,6 @@ export function tagShape() {
   }, 3);
 }
 
-/** A tilted ring: the calendar turning season after season. */
 export function ringShape() {
   return fill((r) => {
     const u = r() * Math.PI * 2;

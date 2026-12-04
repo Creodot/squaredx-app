@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 import { logoMark } from "@/lib/logo-svg";
 
 export const ink = {
-  fg: "#f4f4f5",
-  soft: "#d4d4d8",
-  muted: "#9a9aa2",
-  faint: "#6b6b73",
+  fg: "#ececec",
+  soft: "#cfcfcf",
+  muted: "#9a9a9a",
+  faint: "#6e6e6e",
   edge: "rgba(255,255,255,0.12)",
   edgeSoft: "rgba(255,255,255,0.07)",
-  warn: "#f0c27a",
+  warn: "#d95926",
 } as const;
 
 export const io = "cubic-bezier(.65,0,.35,1)";
@@ -16,11 +16,7 @@ export const out = "cubic-bezier(.16,1,.3,1)";
 
 export const products = ["Hydrating serum 30ml", "Matte lipstick range", "SPF 50 face fluid", "Night cream 50ml"] as const;
 
-export const font = {
-  sans: "var(--font-sans)",
-  serif: "var(--font-serif)",
-  mono: "var(--font-mono)",
-} as const;
+const appFont = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
 
 const icons = {
   tag: "M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4zM7.5 7.5h.01",
@@ -69,19 +65,19 @@ export function Scene({ id, label, children }: { id: string; label: string; chil
     <svg viewBox="0 0 400 300" role="img" aria-label={label} className="block h-auto w-full overflow-visible">
       <defs>
         <linearGradient id={`${id}-card`} x1="0" y1="0" x2="0.25" y2="1">
-          <stop offset="0" stopColor="#26262b" />
-          <stop offset="0.45" stopColor="#1c1c20" />
-          <stop offset="1" stopColor="#141416" />
+          <stop offset="0" stopColor="#2a2a2a" />
+          <stop offset="0.45" stopColor="#222222" />
+          <stop offset="1" stopColor="#1a1a1a" />
         </linearGradient>
         <linearGradient id={`${id}-hi`} x1="0" y1="0" x2="0.25" y2="1">
-          <stop offset="0" stopColor="#36363c" />
-          <stop offset="0.45" stopColor="#25252a" />
-          <stop offset="1" stopColor="#19191c" />
+          <stop offset="0" stopColor="#363636" />
+          <stop offset="0.45" stopColor="#2b2b2b" />
+          <stop offset="1" stopColor="#1f1f1f" />
         </linearGradient>
         <radialGradient id={`${id}-node`} cx="0.35" cy="0.3" r="0.9">
-          <stop offset="0" stopColor="#3a3a41" />
-          <stop offset="0.5" stopColor="#202024" />
-          <stop offset="1" stopColor="#0e0e10" />
+          <stop offset="0" stopColor="#3a3a3a" />
+          <stop offset="0.5" stopColor="#222222" />
+          <stop offset="1" stopColor="#141414" />
         </radialGradient>
         <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.09" />
@@ -208,7 +204,7 @@ export function Pill({
   const w = lead + text.length * 5.3 + 11;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={22} rx={11} fill="#1a1a1d" stroke={ink.edge} />
+      <rect x={x} y={y} width={w} height={22} rx={11} fill="#2f2f2f" stroke={ink.edge} />
       {icon && <Icon name={icon} x={x + 12} y={y + 11} size={10} />}
       {dot && <circle cx={x + 12} cy={y + 11} r={2.6} fill={dot} />}
       <Text x={x + lead} y={y + 14.5} size={9.5} color={ink.soft}>
@@ -223,7 +219,7 @@ export function Text({
   y,
   size = 10,
   color = ink.fg,
-  family = font.sans,
+  weight = 400,
   anchor = "start",
   children,
 }: {
@@ -231,12 +227,12 @@ export function Text({
   y: number;
   size?: number;
   color?: string;
-  family?: string;
+  weight?: number;
   anchor?: "start" | "middle" | "end";
   children: ReactNode;
 }) {
   return (
-    <text x={x} y={y} fontSize={size} fill={color} fontFamily={family} textAnchor={anchor}>
+    <text x={x} y={y} fontSize={size} fill={color} fontFamily={appFont} fontWeight={weight} textAnchor={anchor} style={{ fontVariantNumeric: "tabular-nums" }}>
       {children}
     </text>
   );
@@ -244,7 +240,7 @@ export function Text({
 
 export function Label({ x, y, children, anchor = "start" }: { x: number; y: number; children: ReactNode; anchor?: "start" | "middle" | "end" }) {
   return (
-    <Text x={x} y={y} size={7.5} color={ink.faint} family={font.mono} anchor={anchor}>
+    <Text x={x} y={y} size={7.5} color={ink.faint} anchor={anchor}>
       {children}
     </Text>
   );

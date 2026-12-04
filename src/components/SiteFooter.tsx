@@ -32,9 +32,9 @@ export function SiteFooter() {
         <div className="md:col-span-3">
           <ul className="space-y-3 text-sm text-muted">
             <li>
-              <a href={site.bookingUrl} target="_blank" rel="noopener" className="hover:text-fg">
+              <Link href="/book" className="hover:text-fg">
                 Book a demo
-              </a>
+              </Link>
             </li>
             <li>
               <a href={site.linkedin} target="_blank" rel="noopener" className="hover:text-fg">
@@ -44,8 +44,10 @@ export function SiteFooter() {
           </ul>
         </div>
       </Container>
-      <Container aria-hidden className="pb-10">
-        <Logo className="h-auto w-full text-white/[0.06]" />
+      <Container className="pb-10">
+        <div aria-hidden>
+          <Logo className="h-auto w-full text-white/[0.06]" />
+        </div>
       </Container>
       <Container className="flex flex-col gap-2 border-t border-line py-6 text-xs text-faint sm:flex-row sm:justify-between">
         <p>© 2026 Squared X</p>

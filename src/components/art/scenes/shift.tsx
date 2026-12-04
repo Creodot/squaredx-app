@@ -1,4 +1,4 @@
-import { Bubble, Card, Glow, Node, Pill, Scene, Text, font, ink, io, out, products } from "../Glass";
+import { Bubble, Card, Glow, Node, Pill, Scene, Text, ink, io, out, products } from "../Glass";
 
 const trace = "M72 126 V142 Q72 150 80 150 H170";
 const branch = "M170 168 H118 Q110 168 110 176 V200";
@@ -97,7 +97,7 @@ export function Shift() {
               <Text x={38} y={217} size={11}>{`Week ${item.week + 1}`}</Text>
             </g>
           ))}
-          <Text x={38} y={231} size={9} color={ink.muted} family={font.mono}>PULLED FORWARD</Text>
+          <Text x={38} y={231} size={9} color={ink.muted}>PULLED FORWARD</Text>
         </Card>
       </g>
       {slots.map((item) => (
@@ -117,10 +117,10 @@ export function Shift() {
                   <Text x={216} y={141} size={11.5}>{item.name}</Text>
                   <Text x={216} y={155} size={9} color={ink.muted}>{item.region}</Text>
                   <g className="il-shift-tag" style={item.delay} opacity={item.focus ? 0 : 1}>
-                    <Text x={216} y={170} size={9} color={ink.muted} family={font.mono}>{`WEEK ${item.week} · PROMO`}</Text>
+                    <Text x={216} y={170} size={9} color={ink.muted}>{`WEEK ${item.week} · PROMO`}</Text>
                   </g>
                   <g className="il-shift-moved" style={item.delay} opacity={item.focus ? 1 : 0}>
-                    <Text x={216} y={170} size={9} family={font.mono}>MOVED, NOT LIFTED</Text>
+                    <Text x={216} y={170} size={9}>MOVED, NOT LIFTED</Text>
                   </g>
                 </Card>
                 <rect x={170} y={118} width={204} height={64} rx={14} fill="#0b0b0c" className="il-shift-shade" style={item.delay} opacity={item.focus ? 0 : 0.55} />

@@ -27,7 +27,6 @@ type Plan = {
   working: { label: string; value: string }[];
 };
 
-// Every figure here is illustrative. None of it is client data.
 const PLANS: Record<Objective, Plan> = {
   revenue: {
     label: "Revenue",
@@ -184,8 +183,10 @@ export function PlanningRow() {
         </div>
       </div>
 
+      <p aria-live="polite" className="sr-only">
+        {plan.count} products worth promoting. {plan.split}
+      </p>
       <div
-        aria-live="polite"
         key={objective}
         className="mt-4 grid animate-[fade_240ms_ease-out] gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_280px]"
       >

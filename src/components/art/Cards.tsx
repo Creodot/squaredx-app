@@ -18,7 +18,7 @@ export function BracketCard({
   return (
     <div className="group relative flex h-full flex-col border border-line p-5 transition-colors hover:border-line-strong sm:p-6">
       <Corners />
-      <span className="num font-mono text-xs text-faint">{index}</span>
+      <span className="num text-xs text-faint">{index}</span>
       <div className="flex flex-1 items-center justify-center py-5">
         <div className="w-full max-w-[400px] opacity-90 transition-opacity group-hover:opacity-100">
           <Illustration name={art} />

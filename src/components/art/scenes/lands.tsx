@@ -1,4 +1,4 @@
-import { Card, Dashed, Glow, Label, Mark, Node, Rule, Scene, Text, font, ink } from "../Glass";
+import { Card, Dashed, Glow, Label, Mark, Node, Rule, Scene, Text, ink } from "../Glass";
 
 const motion = `
   .il-lands-run { animation: 12s cubic-bezier(.65,0,.35,1) infinite both; }
@@ -168,7 +168,7 @@ function Window({ season }: { season: Season }) {
             <Label key={w} x={74 + i * 50} y={124} anchor="middle">{w}</Label>
           ))}
           <g className="il-lands-run il-lands-week" opacity={0}>
-            <Text x={24 + week * 50} y={124} size={7.5} color={ink.fg} family={font.mono} anchor="middle">{weeks[week - 1]}</Text>
+            <Text x={24 + week * 50} y={124} size={7.5} color={ink.fg} anchor="middle">{weeks[week - 1]}</Text>
           </g>
           {blocks.map(([c, r, span]) => (
             <rect key={`${c}-${r}`} className={r === 2 ? "il-lands-run il-lands-nudge" : undefined} x={54 + c * 50} y={136 + r * 30} width={span * 50 - 8} height={20} rx={6} fill="#ffffff" fillOpacity={0.05} stroke={ink.edgeSoft} />
@@ -194,7 +194,7 @@ function Window({ season }: { season: Season }) {
             </Card>
           </g>
           <g className="il-lands-run il-lands-chip il-lands-box">
-            <rect {...chip} fill="#3a3a40" stroke="rgba(255,255,255,0.35)" />
+            <rect {...chip} fill="#3a3a3a" stroke="rgba(255,255,255,0.35)" />
             <rect {...chip} className="il-lands-run il-lands-flash" fill="none" stroke="#ffffff" strokeOpacity={0.7} opacity={0} />
             <Mark x={chip.x + 10} y={234} size={10} />
             <Text x={chip.x + 26} y={242} size={9}>Shortlist</Text>

@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { AppWindow, Stage } from "@/components/art/Stage";
 import { BookButton, Container, CtaRow, IndexLabel } from "@/components/ui";
 import { site } from "@/lib/site";
@@ -8,21 +10,19 @@ export const ensureStatic = "navigation";
 const description =
   "Book twenty minutes and we will show you how we work out the next calendar on a range like yours.";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description,
-  alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact | Squared X", description, url: "/contact" },
-};
+const page = { title: "Contact us and book a demo", social: "See what your next calendar should look like", description, path: "/contact" };
+
+export const metadata = pageMetadata(page);
 
 const channels = [
-  { label: "Book a demo", href: site.bookingUrl, text: "Pick a time that suits you" },
+  { label: "Book a demo", href: "/book", text: "Pick a time that suits you" },
   { label: "LinkedIn", href: site.linkedin, text: "Squared X" },
 ];
 
 export default function ContactPage() {
   return (
     <Container className="pt-16 pb-24 sm:pt-24 sm:pb-32">
+      <JsonLd data={pageJsonLd(page)} />
       <IndexLabel index="00" label="Contact" />
       <h1 className="balance mt-14 max-w-[22ch] text-[2.5rem] leading-[1.06] tracking-[-0.03em] text-fg sm:mt-20 sm:text-[3.5rem]">
         See what your next calendar should look like
@@ -39,9 +39,9 @@ export default function ContactPage() {
               <div key={c.label} className="flex items-center justify-between gap-6 px-5 py-4">
                 <dt className="text-sm text-faint">{c.label}</dt>
                 <dd className="text-fg">
-                  <a href={c.href} target="_blank" rel="noopener" className="underline decoration-line-strong underline-offset-4 hover:decoration-fg">
+                  <Link href={c.href} className="underline decoration-line-strong underline-offset-4 hover:decoration-fg">
                     {c.text}
-                  </a>
+                  </Link>
                 </dd>
               </div>
             ))}

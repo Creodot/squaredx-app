@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Card, Glow, Pill, Scene, Text, font, ink, io, out, products } from "../Glass";
+import { Card, Glow, Pill, Scene, Text, ink, io, out, products } from "../Glass";
 
 const story = `11s ${io} infinite var(--il-volume-delay)`;
 const back = "translate(0, 15px) scale(0.95)";
@@ -84,7 +84,7 @@ type Deal = (typeof cards)[number];
 
 function Tag({ x, y, anchor = "start", children }: { x: number; y: number; anchor?: "start" | "middle" | "end"; children: ReactNode }) {
   return (
-    <Text x={x} y={y} size={9} color={ink.faint} family={font.mono} anchor={anchor}>
+    <Text x={x} y={y} size={9} color={ink.faint} anchor={anchor}>
       {children}
     </Text>
   );

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { Geist } from "next/font/google";
+import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -11,53 +10,15 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: "400",
-  style: "italic",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const title = "Find the margin. Decide in days. Hold it every season. | Squared X";
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: "%s | Squared X" },
+  title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  keywords: [
-    "promotion optimisation",
-    "retail pricing analytics",
-    "promotional effectiveness",
-    "markdown optimisation",
-    "price elasticity",
-    "trade promotion",
-    "retail margin",
-    "promotion planning",
-  ],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_GB",
-    url: "/",
-    siteName: site.name,
-    title,
-    description: site.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: site.description,
-    site: "@squaredx_inc",
-  },
-  robots: { index: true, follow: true },
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "business",
   formatDetection: { telephone: false, email: false, address: false },
 };
 
@@ -76,7 +37,7 @@ const jsonLd = {
       url: site.url,
       logo: `${site.url}/icon.svg`,
       description: site.description,
-      sameAs: [site.linkedin, "https://x.com/squaredx_inc"],
+      sameAs: [site.linkedin, site.xUrl],
     },
     {
       "@type": "WebSite",
@@ -91,19 +52,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}>
+    <html lang="en-GB" className={`${geistSans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-bg text-fg">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
-        <div className="relative z-10 flex flex-1 flex-col rounded-b-[28px] border-b border-line bg-bg shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)]">
-          <SiteHeader />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-        </div>
-        <SiteFooter />
+        <JsonLd data={jsonLd} />
+        {children}
       </body>
     </html>
   );

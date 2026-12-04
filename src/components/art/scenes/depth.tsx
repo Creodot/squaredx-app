@@ -1,4 +1,4 @@
-import { Card, Glow, Label, Pill, Scene, Text, font, ink, io, out, products } from "../Glass";
+import { Card, Glow, Label, Pill, Scene, Text, ink, io, out, products } from "../Glass";
 
 const T = 11.2;
 const story = ["deck", "veil", "under", "top", "pill", "knob", "fill", "lit", "last", "readout", "rset", "rlast", "rsmall", "rwide", "cursor", "arrow", "press", "bar", "eq"];
@@ -108,14 +108,14 @@ const ticks = ["10%", "20%", "30%", "40%", "50%"];
 const x0 = 92, x1 = 308, at = (i: number) => x0 + ((x1 - x0) * i) / 4;
 const arrow = "M0 0V16.4L4.3 12.4L7.2 18.6L10 17.3L7.2 11.2H13Z";
 const mono = (x: number, y: number, text: string, color: string = ink.faint, anchor: "start" | "middle" | "end" = "middle") => (
-  <Text x={x} y={y} size={9} color={color} family={font.mono} anchor={anchor}>{text}</Text>
+  <Text x={x} y={y} size={9} color={color} anchor={anchor}>{text}</Text>
 );
 
 function Slide({ product, settle, behind = false, float }: { product: string; settle: number; behind?: boolean; float: string }) {
   const k = at(settle), last = at(settle + 1);
   const bars = [{ x: 262, cls: "", fill: ink.fg, label: ticks[settle] }, { x: 300, cls: "il-depth-bar", fill: ink.muted, label: ticks[settle + 1] }];
   const chip = (c: string, w: number, shown: boolean) => (
-    <rect className={c} x={k - w / 2} y={124} width={w} height={16} rx={8} fill="#1a1a1d" stroke={ink.edge} opacity={shown ? 1 : 0} />
+    <rect className={c} x={k - w / 2} y={124} width={w} height={16} rx={8} fill="#2f2f2f" stroke={ink.edge} opacity={shown ? 1 : 0} />
   );
   const value = (c: string, text: string, shown: boolean) => (
     <g className={c} opacity={shown ? 1 : 0}>{mono(k, 135, text, ink.fg)}</g>
@@ -137,7 +137,7 @@ function Slide({ product, settle, behind = false, float }: { product: string; se
             <path className="il-depth-flow" d="M258 76H326" stroke={ink.faint} strokeDasharray="3 2" />
             <g className="il-depth-eq">
               <path d="M292 72V80" stroke={ink.soft} strokeLinecap="round" />
-              <Text x={292} y={97} size={11} color={ink.fg} family={font.mono} anchor="middle">=</Text>
+              <Text x={292} y={97} size={11} color={ink.fg} anchor="middle">=</Text>
             </g>
             <path d={`M${x0} 168H${x1}`} stroke={ink.edge} strokeWidth={3} strokeLinecap="round" />
             <path
@@ -172,7 +172,7 @@ function Slide({ product, settle, behind = false, float }: { product: string; se
           <g transform={`translate(${k + 2} 171)`}>
             <circle className="il-depth-press" cx={-2} cy={-3} r={11} fill="none" stroke={ink.fg} strokeWidth={1.2} opacity={0} />
             <g className="il-depth-arrow">
-              <path d={arrow} fill="#ffffff" stroke="#0e0e10" strokeOpacity={0.5} strokeWidth={0.8} strokeLinejoin="round" filter={`url(#${id}-cursor)`} />
+              <path d={arrow} fill="#ffffff" stroke="#141414" strokeOpacity={0.5} strokeWidth={0.8} strokeLinejoin="round" filter={`url(#${id}-cursor)`} />
             </g>
           </g>
         </g>

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { site } from "@/lib/site";
 
 export function Container({
   children,
@@ -19,19 +18,25 @@ export function Container({
 export function BookButton({
   className = "",
   size = "md",
+  href = "/book",
+  newTab = false,
+  children = "Book a demo",
 }: {
   className?: string;
   size?: "sm" | "md";
+  href?: string;
+  newTab?: boolean;
+  children?: ReactNode;
 }) {
   const pad = size === "sm" ? "h-9 px-4 text-sm" : "h-12 px-6 text-[15px]";
   return (
-    <a
-      href={site.bookingUrl}
-      target="_blank"
-      rel="noopener"
+    <Link
+      href={href}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener" : undefined}
       className={`group inline-flex items-center gap-2 rounded-full bg-fg font-medium text-bg transition-colors hover:bg-white ${pad} ${className}`}
     >
-      Book a demo
+      {children}
       <svg
         aria-hidden
         viewBox="0 0 16 16"
@@ -44,7 +49,7 @@ export function BookButton({
           strokeWidth="1.6"
         />
       </svg>
-    </a>
+    </Link>
   );
 }
 
@@ -77,12 +82,13 @@ export function CtaRow({ className }: { className: string }) {
   );
 }
 
-export function IndexLabel({ index, label }: { index: string; label: string }) {
+export function IndexLabel({ index, label, heading = false }: { index: string; label: string; heading?: boolean }) {
+  const Tag = heading ? "h2" : "p";
   return (
-    <p className="flex gap-3 text-[1.75rem] leading-none tracking-[-0.02em] sm:text-[2.25rem]">
+    <Tag className="flex gap-3 text-[1.75rem] leading-none font-normal tracking-[-0.02em] sm:text-[2.25rem]">
       <span className="num text-faint">{index}</span>
       <span className="text-fg">{label}</span>
-    </p>
+    </Tag>
   );
 }
 

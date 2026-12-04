@@ -1,4 +1,4 @@
-import { Bubble, Card, font, Glow, ink, Node, Pill, Scene, Text } from "../Glass";
+import { Bubble, Card, Glow, ink, Node, Pill, Scene, Text } from "../Glass";
 
 const front = "translate(0, 0) rotate(0deg) scale(1)";
 const back = "translate(0, -12px) rotate(0deg) scale(0.96)";
@@ -108,7 +108,7 @@ function Panel({ id, product, mode }: { id: string; product: Product; mode: Mode
   const steps = [chart.top, chart.top + b, chart.top + b + r];
   return (
     <Card id={id} x={40} y={34} w={320} h={162} hi>
-      <Text x={56} y={52} size={9} color={ink.muted} family={font.mono}>
+      <Text x={56} y={52} size={9} color={ink.muted}>
         WHAT THE PROMOTION REALLY MADE
       </Text>
       <Text x={56} y={69} size={13}>
@@ -116,7 +116,7 @@ function Panel({ id, product, mode }: { id: string; product: Product; mode: Mode
       </Text>
       <path d={`M56 ${chart.floor}H344`} stroke={ink.edge} />
       {columns.map((label, i) => (
-        <Text key={label} x={chart.columns[i]} y={160} size={9} color={ink.muted} family={font.mono} anchor="middle">
+        <Text key={label} x={chart.columns[i]} y={160} size={9} color={ink.muted} anchor="middle">
           {label}
         </Text>
       ))}
@@ -175,12 +175,12 @@ export function MarginTrio() {
       <style>{css}</style>
       <defs>
         <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7a7a84" />
-          <stop offset="1" stopColor="#3c3c43" />
+          <stop offset="0" stopColor="#7a7a7a" />
+          <stop offset="1" stopColor="#3c3c3c" />
         </linearGradient>
         <linearGradient id={`${id}-bright`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#d4d4d8" />
+          <stop offset="1" stopColor="#cfcfcf" />
         </linearGradient>
         <clipPath id={`${id}-view`}>
           <rect width={400} height={300} />

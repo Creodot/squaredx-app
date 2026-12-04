@@ -6,12 +6,14 @@ export const site = {
   bookingUrl:
     "https://meetings-eu1.hubspot.com/meetings/sales-squared-x?uuid=545fb62d-e15d-41f6-a935-54f7baa60021",
   linkedin: "https://www.linkedin.com/company/squaredx/",
+  x: "@squaredx_inc",
+  xUrl: "https://x.com/squaredx_inc",
 } as const;
 
 export const headerNav = [
   { href: "/#what-you-get", label: "Product" },
   { href: "/#use-cases", label: "Use cases" },
-  { href: "/#proof", label: "Results" },
+  { href: "/#the-5x", label: "Results" },
   { href: "/how-we-measure-it", label: "Method" },
   { href: "/about", label: "Company" },
 ] as const;

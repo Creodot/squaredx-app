@@ -1,4 +1,4 @@
-import { Bubble, Card, Dashed, Glow, Grain, Icon, Label, Mark, Node, Pill, Rule, Scene, Spark, Text, font, ink, products } from "./Glass";
+import { Bubble, Card, Dashed, Glow, Grain, Icon, Label, Mark, Node, Pill, Rule, Scene, Spark, Text, ink, products } from "./Glass";
 import { Depth } from "./scenes/depth";
 import { Shift } from "./scenes/shift";
 import { MarginTrio } from "./scenes/margin";
@@ -19,7 +19,7 @@ function Measure() {
         <Card key={c.name} id={id} x={c.x} y={c.y} w={220} h={118} rotate={c.r} dim={c.dim} hi={!c.dim}>
           <Mark x={c.x + 18} y={c.y + 18} size={10} />
           <Label x={c.x + 200} y={c.y + 26} anchor="end">CALENDAR</Label>
-          <Text x={c.x + 18} y={c.y + 62} size={20} family={font.serif}>{c.name}</Text>
+          <Text x={c.x + 18} y={c.y + 62} size={20} weight={500}>{c.name}</Text>
           <Text x={c.x + 18} y={c.y + 80} size={8.5} color={ink.muted}>Measured · product by product</Text>
         </Card>
       ))}
@@ -44,7 +44,7 @@ function Predict() {
           <Dashed d={`M100 150 C140 150 140 ${o.y + 38} 176 ${o.y + 38}`} opacity={o.best ? 0.55 : 0.25} />
           <Card id={id} x={184} y={o.y} w={190} h={76} hi={o.best} dim={!o.best}>
             <Label x={198} y={o.y + 22}>DEPTH</Label>
-            <Text x={198} y={o.y + 46} size={16} family={font.mono}>{o.depth}</Text>
+            <Text x={198} y={o.y + 46} size={16}>{o.depth}</Text>
             <Spark id={id} x={276} y={o.y + 22} w={84} h={36} values={o.values} />
           </Card>
         </g>
@@ -83,7 +83,7 @@ function Objective({ id, active }: { id: string; active: 0 | 1 | 2 }) {
   const items = ["Revenue", "Margin", "Clear stock"];
   return (
     <g>
-      <rect x={86} y={22} width={228} height={30} rx={15} fill="#18181b" stroke={ink.edge} />
+      <rect x={86} y={22} width={228} height={30} rx={15} fill="#181818" stroke={ink.edge} />
       {items.map((it, i) => (
         <g key={it}>
           {i === active && <rect x={90 + i * 74} y={26} width={72} height={22} rx={11} fill={`url(#${id}-hi)`} stroke="rgba(255,255,255,0.25)" />}
@@ -105,15 +105,15 @@ function Protect() {
     <Scene id={id} label="Margin plan cutting discount depth that buys nothing">
       <Objective id={id} active={1} />
       <Card id={id} x={50} y={72} w={300} h={156}>
-        <Text x={70} y={100} size={18} family={font.serif}>Margin plan</Text>
+        <Text x={70} y={100} size={18} weight={500}>Margin plan</Text>
         <Label x={330} y={100} anchor="end">LAST · NEXT</Label>
         {rows.map(([name, last, next], i) => (
           <g key={name}>
             <Rule x1={70} x2={330} y={114 + i * 34} />
             <Text x={70} y={136 + i * 34} size={10}>{name}</Text>
-            <Text x={286} y={136 + i * 34} size={9.5} color={ink.faint} family={font.mono} anchor="end">{last}</Text>
+            <Text x={286} y={136 + i * 34} size={9.5} color={ink.faint} anchor="end">{last}</Text>
             {last !== next && <path d={`M266 ${132 + i * 34}H287`} stroke={ink.warn} strokeOpacity={0.8} />}
-            <Text x={330} y={136 + i * 34} size={9.5} family={font.mono} anchor="end">{next}</Text>
+            <Text x={330} y={136 + i * 34} size={9.5} anchor="end">{next}</Text>
           </g>
         ))}
       </Card>
@@ -128,7 +128,7 @@ function Grow() {
     <Scene id={id} label="Revenue plan where the extra sales are real, not borrowed">
       <Objective id={id} active={0} />
       <Card id={id} x={50} y={72} w={300} h={156}>
-        <Text x={70} y={100} size={18} family={font.serif}>Revenue plan</Text>
+        <Text x={70} y={100} size={18} weight={500}>Revenue plan</Text>
         <Label x={330} y={100} anchor="end">SALES</Label>
         <path d="M70 196H330" stroke="#ffffff" strokeOpacity={0.25} strokeDasharray="3 4" />
         <Label x={70} y={212}>WOULD HAVE SOLD ANYWAY</Label>
@@ -147,7 +147,7 @@ function Clear() {
     <Scene id={id} label="Stock plan clearing a line before the season ends">
       <Objective id={id} active={2} />
       <Card id={id} x={50} y={72} w={300} h={156}>
-        <Text x={70} y={100} size={18} family={font.serif}>Clearance plan</Text>
+        <Text x={70} y={100} size={18} weight={500}>Clearance plan</Text>
         <Label x={330} y={100} anchor="end">STOCK ON HAND</Label>
         {stock.map((v, i) => (
           <rect key={v} x={74 + i * 37} y={206 - v * 82} width={24} height={v * 82} rx={4} fill="#ffffff" fillOpacity={0.08 + v * 0.18} stroke={ink.edgeSoft} />
@@ -166,7 +166,7 @@ function Retail() {
   return (
     <Scene id={id} label="Products by market, each measured on its own">
       <Card id={id} x={56} y={30} w={288} h={236}>
-        <Text x={76} y={60} size={18} family={font.serif}>Product by product</Text>
+        <Text x={76} y={60} size={18} weight={500}>Product by product</Text>
         {markets.map((m, i) => (
           <Label key={m} x={248 + i * 34} y={86} anchor="middle">{m}</Label>
         ))}
@@ -188,13 +188,13 @@ function Answers() {
   const id = "il-answers";
   return (
     <Scene id={id} label="A question answered with products, mechanic and depth">
-      <rect x={150} y={22} width={214} height={34} rx={17} fill="#1a1a1d" stroke={ink.edge} />
+      <rect x={150} y={22} width={214} height={34} rx={17} fill="#2f2f2f" stroke={ink.edge} />
       <Icon name="message" x={170} y={39} size={12} />
       <Text x={184} y={43} size={10} color={ink.soft}>What should Spring run?</Text>
       <Node id={id} cx={62} cy={116} r={20} />
       <Dashed d="M86 116H112" opacity={0.4} />
       <Card id={id} x={116} y={74} w={248} h={196} hi>
-        <Text x={136} y={104} size={18} family={font.serif}>The answer</Text>
+        <Text x={136} y={104} size={18} weight={500}>The answer</Text>
         {[["Products", "18 lines"], ["Mechanic", "% off, 3 for 2"], ["Depth", "30–40%"]].map(([k, v], i) => (
           <g key={k}>
             <Rule x1={136} x2={344} y={120 + i * 40} />
@@ -266,7 +266,7 @@ function Dial() {
         <Glow id={id} cx={cx + Math.cos(needle) * (r - 22)} cy={cy + Math.sin(needle) * (r - 22)} r={3} />
       </Card>
       <g opacity={0.4}>
-        <rect x={150} y={256} width={40} height={22} rx={11} fill="#1a1a1d" stroke={ink.edge} />
+        <rect x={150} y={256} width={40} height={22} rx={11} fill="#2f2f2f" stroke={ink.edge} />
         <circle cx={161} cy={267} r={7} fill={ink.faint} />
         <Text x={200} y={271} size={9.5} color={ink.faint}>On / off</Text>
         <path d="M146 267H246" stroke={ink.warn} strokeOpacity={0.7} />
@@ -300,13 +300,13 @@ function Markdown() {
     <Scene id={id} label="A promotion and a markdown kept apart">
       <Card id={id} x={26} y={64} w={150} h={150} hi>
         <Bubble id={id} cx={56} cy={96} icon="tag" r={16} />
-        <Text x={42} y={146} size={18} family={font.serif}>Promotion</Text>
+        <Text x={42} y={146} size={18} weight={500}>Promotion</Text>
         <Text x={42} y={164} size={8.5} color={ink.muted}>Planned, time-boxed</Text>
         <Label x={42} y={196}>MEASURED AS A PROMO</Label>
       </Card>
       <Card id={id} x={224} y={64} w={150} h={150}>
         <Bubble id={id} cx={254} cy={96} icon="down" r={16} />
-        <Text x={240} y={146} size={18} family={font.serif}>Markdown</Text>
+        <Text x={240} y={146} size={18} weight={500}>Markdown</Text>
         <Text x={240} y={164} size={8.5} color={ink.muted}>Clearing the end of a line</Text>
         <Label x={240} y={196}>KEPT SEPARATE</Label>
       </Card>

@@ -1,22 +1,17 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { HeroCards } from "@/components/HeroVisual";
 import { BracketCard } from "@/components/art/Cards";
 import { Container, CtaRow, IndexLabel } from "@/components/ui";
 
 export const ensureStatic = "navigation";
 
-// DRAFT COPY: the brief gives no final copy for this page. Everything below restates the
-// brief's own positioning and must be signed off before launch.
-
 const description =
   "Squared X measures which promotions and prices make money for multi-market retailers, and puts the answers in the app their team plans in.";
 
-export const metadata: Metadata = {
-  title: "About",
-  description,
-  alternates: { canonical: "/about" },
-  openGraph: { title: "About | Squared X", description, url: "/about" },
-};
+const page = { title: "About us: promotion and pricing analytics for retailers", description, path: "/about" };
+
+export const metadata = pageMetadata(page);
 
 const points = [
   {
@@ -44,6 +39,7 @@ const points = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={pageJsonLd(page)} />
       <Container className="grid gap-12 pt-16 pb-24 sm:pt-24 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <IndexLabel index="00" label="About" />
@@ -63,7 +59,7 @@ export default function AboutPage() {
 
       <section aria-label="How we work" className="border-t border-line">
         <Container className="py-24 sm:py-32">
-          <IndexLabel index="01" label="How we work" />
+          <IndexLabel index="01" label="How we work" heading />
           <ul className="mt-14 grid gap-4 sm:mt-20 sm:grid-cols-2 sm:gap-5">
             {points.map((p, i) => (
               <li key={p.title}>

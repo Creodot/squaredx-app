@@ -1,4 +1,5 @@
 import { Mark } from "./art/Stage";
+import { FitScale } from "./FitScale";
 
 const appType = "[font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif] text-[#ececec]";
 const muted = "text-[#9a9a9a]";
@@ -294,19 +295,16 @@ function Board() {
 
 export function HeroApp() {
   return (
-    <div className="relative h-full min-h-[250px] overflow-hidden [perspective:1600px]">
-      <div
-        aria-hidden
-        className="absolute top-[4%] left-1/2 w-[1180px] origin-top [--s:0.3] [transform:translateX(-50%)_rotateX(14deg)_scale(var(--s))] [transform-style:preserve-3d] sm:[--s:0.6] lg:[--s:0.92]"
-      >
+    <div aria-hidden className="relative overflow-y-clip">
+      <FitScale width={1180} height={860} shown={0.8}>
         <div
-          className={`flex h-[860px] overflow-hidden rounded-[28px] border-[1.5px] border-white/15 bg-[#181818] p-2 shadow-[0_100px_200px_-50px_rgba(0,0,0,0.95)] ${appType}`}
+          className={`flex h-[860px] overflow-hidden rounded-[28px] border-[1.5px] border-white/15 bg-[#181818] p-2 ${appType}`}
         >
           <Sidebar />
           <Board />
         </div>
-      </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,#0b0b0c_100%)]" />
+      </FitScale>
+      <div className="pointer-events-none absolute -inset-x-5 bottom-0 sm:-inset-x-8 h-3/5 bg-[linear-gradient(to_bottom,transparent,#0b0b0c_85%)]" />
     </div>
   );
 }

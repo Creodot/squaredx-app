@@ -1,5 +1,3 @@
-// Illustrative depth curve: volume response against discount depth.
-// Shape only. Not fitted to any client's data.
 
 const W = 640;
 const H = 340;
@@ -38,31 +36,28 @@ export function DepthCurve() {
           depth buys almost no extra volume.
         </desc>
 
-        {/* wasted depth band */}
         <rect x={x(knee)} y={T} width={x(MAX_D) - x(knee)} height={B - T} fill="#f0c27a" opacity="0.07" />
 
         {[0, 25, 50, 75, 100].map((v) => (
           <line key={v} x1={L} x2={R} y1={y(v)} y2={y(v)} stroke="#232327" />
         ))}
         {[0, 10, 20, 30, 40, 50, 60].map((d) => (
-          <text key={d} x={x(d)} y={B + 24} textAnchor="middle" fontSize="12" fill="#6b6b73" className="num">
+          <text key={d} x={x(d)} y={B + 24} textAnchor="middle" fontSize="12" fill="#80808a" className="num">
             {d}%
           </text>
         ))}
-        <text x={L - 14} y={y(100) + 4} textAnchor="end" fontSize="12" fill="#6b6b73">High</text>
-        <text x={L - 14} y={y(0) + 4} textAnchor="end" fontSize="12" fill="#6b6b73">None</text>
+        <text x={L - 14} y={y(100) + 4} textAnchor="end" fontSize="12" fill="#80808a">High</text>
+        <text x={L - 14} y={y(0) + 4} textAnchor="end" fontSize="12" fill="#80808a">None</text>
         <text x={(L + R) / 2} y={H - 2} textAnchor="middle" fontSize="12" fill="#9a9aa2">
           Discount depth
         </text>
 
         <path d={path} fill="none" stroke="#f4f4f5" strokeWidth="2" />
 
-        {/* depths actually run */}
         {ran.map((d) => (
           <circle key={d} cx={x(d)} cy={y(response(d))} r="5" fill="#0b0b0c" stroke="#f4f4f5" strokeWidth="1.6" />
         ))}
 
-        {/* knee marker */}
         <line x1={x(knee)} x2={x(knee)} y1={T} y2={B} stroke="#8be4b4" strokeDasharray="3 4" />
         <circle cx={x(knee)} cy={y(response(knee))} r="6" fill="#8be4b4" />
         <text x={x(knee) - 12} y={y(response(knee)) + 62} textAnchor="end" fontSize="13" fill="#8be4b4">

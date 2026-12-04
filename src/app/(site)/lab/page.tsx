@@ -9,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function LabPage() {
-  return <DotStory />;
+  return (
+    <>
+      <h1 className="sr-only">Lab</h1>
+      <DotStory />
+    </>
+  );
 }

@@ -1,4 +1,4 @@
-import { Bubble, Card, Dashed, Glow, Icon, Mark, Rule, Scene, Text, font, ink, io, out, products } from "../Glass";
+import { Bubble, Card, Dashed, Glow, Icon, Mark, Rule, Scene, Text, ink, io, out, products } from "../Glass";
 
 const turn = 5;
 const cycle = turn * 3;
@@ -148,7 +148,7 @@ function Sheet({ deck, live }: { deck: Deck; live: boolean }) {
     <>
       <Mark x={128} y={48} size={10} />
       <Text x={144} y={56} size={9} color={ink.soft}>The shortlist</Text>
-      <Text x={128} y={84} size={21} family={font.serif}>{deck.title}</Text>
+      <Text x={128} y={84} size={21} weight={500}>{deck.title}</Text>
       {deck.items.map((name, i) => (
         <g key={name}>
           <Rule x1={128} x2={280} y={100 + i * 28} />
@@ -158,13 +158,13 @@ function Sheet({ deck, live }: { deck: Deck; live: boolean }) {
           </g>
           {live && (
             <g className="il-shortlist-value" style={delay(i * step - deck.shift)}>
-              <Text x={280} y={118 + i * 28} size={9} color={ink.soft} family={font.mono} anchor="end">{deck.values[i]}</Text>
+              <Text x={280} y={118 + i * 28} size={9} color={ink.soft} anchor="end">{deck.values[i]}</Text>
             </g>
           )}
         </g>
       ))}
       <g className={play("send")} style={lag}>
-        <rect x={128} y={222} width={152} height={26} rx={13} fill="#3a3a40" stroke={ink.edge} />
+        <rect x={128} y={222} width={152} height={26} rx={13} fill="#3a3a3a" stroke={ink.edge} />
         {live && <rect className="il-shortlist-glint" style={lag} x={128} y={222} width={152} height={26} rx={13} fill="#ffffff" fillOpacity={0.09} />}
         <g className={play("label")} style={lag}>
           <Text x={204} y={239} size={9.5} anchor="middle">Send to plan</Text>
