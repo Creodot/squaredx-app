@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DitherArt, type ArtName } from "./DitherArt";
@@ -32,15 +33,22 @@ export function ArtTile({
   href,
   children,
 }: {
-  art: ArtName;
+  art: "measure" | "predict" | "choose";
   title: string;
   href: string;
   children: ReactNode;
 }) {
   return (
     <div>
-      <div className="flex aspect-square items-center justify-center rounded-xl bg-panel-2">
-        <DitherArt name={art} className="h-auto w-[58%] max-w-[260px]" />
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-panel-2">
+        <Image
+          src={`/art/tiles/${art}.svg`}
+          alt=""
+          width={360}
+          height={360}
+          unoptimized
+          className="absolute inset-x-5 bottom-5 h-auto w-[calc(100%-2.5rem)]"
+        />
       </div>
       <h3 className="mt-6 text-xl text-fg">{title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{children}</p>
@@ -67,12 +75,17 @@ export function CarouselCard({
 }) {
   return (
     <li className="w-[min(82vw,440px)] shrink-0 snap-start border-r border-line first:border-l">
-      <Link href={href} className="group flex h-full min-h-[480px] flex-col p-7 transition-colors hover:bg-panel sm:p-9">
+      <Link href={href} className="group relative flex h-[520px] flex-col overflow-hidden p-7 transition-colors hover:bg-panel sm:p-9">
         <h3 className="balance min-h-[2.5em] text-[1.45rem] leading-[1.25] tracking-[-0.015em] text-fg sm:text-[1.6rem]">{title}</h3>
         <p className="balance mt-3 min-h-[2.8em] text-[1.2rem] leading-[1.4] text-muted">{text}</p>
-        <div className="flex flex-1 items-center justify-center pt-10 pb-4">
-          <DitherArt name={art} className="h-auto w-[62%] max-w-[240px] opacity-90 transition-opacity group-hover:opacity-100" />
-        </div>
+        <Image
+          src={`/art/leaks/${art}.svg`}
+          alt=""
+          width={432}
+          height={336}
+          unoptimized
+          className="absolute inset-x-5 bottom-5 h-auto w-[calc(100%-2.5rem)] opacity-90 transition-opacity group-hover:opacity-100"
+        />
       </Link>
     </li>
   );

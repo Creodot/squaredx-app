@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArtTile, BracketCard, CarouselCard } from "@/components/art/Cards";
 import { AppWindow, FlowTexture, Stage } from "@/components/art/Stage";
 import { Carousel } from "@/components/Carousel";
@@ -67,31 +66,16 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="proof" aria-labelledby="proof-title">
-        <Container className="grid gap-12 pt-8 pb-24 sm:pb-32 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <h2 id="proof-title" className="balance text-[1.75rem] leading-[1.2] tracking-[-0.02em] sm:text-[2.25rem]">
-              <span className="block text-fg">
-                <Tbc>£200M</Tbc> of measured margin impact
-              </span>
-              <span className="block text-muted">
-                for <Tbc>one of the largest retail groups in the Gulf</Tbc>
-              </span>
-            </h2>
-            <Link href="/how-we-measure-it" className="group mt-12 inline-flex items-center gap-4 text-[17px] text-fg">
-              <span className="flex size-11 items-center justify-center rounded-full bg-panel-2 transition-colors group-hover:bg-line">
-                →
-              </span>
-              How we measure it
-            </Link>
-          </div>
-          <div>
-            <DatabricksMark />
-            <p className="mt-8 text-[1.35rem] leading-[1.45] tracking-[-0.01em] text-fg sm:text-[1.6rem]">
-              We build and run retail analytics for <Tbc>one of the largest retail groups in the Gulf</Tbc>,
-              across hundreds of products and <Tbc>X</Tbc> markets.
+      <section id="proof" aria-label="Proof">
+        <Container className="pt-4 pb-24 sm:pb-32">
+          <div className="flex flex-col gap-4 border-y border-line py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
+            <p className="text-[17px] leading-relaxed text-muted sm:text-lg">
+              <span className="text-fg">
+                <Tbc>£200M</Tbc> delivered
+              </span>{" "}
+              for a large fashion marketplace
             </p>
-            <p className="mt-6 text-[15px] text-faint">Registered Databricks partner</p>
+            <Partners />
           </div>
         </Container>
       </section>
@@ -275,13 +259,33 @@ function TraceCard() {
   );
 }
 
-function DatabricksMark() {
+const partners = [
+  {
+    name: "databricks",
+    label: "Databricks",
+    fill: "fill-[#FF3621]",
+    path: "M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z",
+  },
+  {
+    name: "OpenAI",
+    label: "OpenAI",
+    fill: "fill-fg",
+    path: "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z",
+  },
+];
+
+function Partners() {
   return (
-    <span className="inline-flex items-center gap-2 text-fg">
-      <svg aria-hidden viewBox="0 0 20 20" className="size-4">
-        <path d="M10 2 18 6.5 10 11 2 6.5Z M2 10l8 4.5 8-4.5 M2 13.5 10 18l8-4.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-      </svg>
-      Databricks
+    <span className="inline-flex shrink-0 items-center gap-5 text-[15px] whitespace-nowrap text-muted">
+      {partners.map((p) => (
+        <span key={p.name} className="inline-flex items-center gap-2">
+          <svg role="img" aria-label={p.label} viewBox="0 0 24 24" className={`size-5 ${p.fill}`}>
+            <path d={p.path} />
+          </svg>
+          <span className="font-semibold tracking-[-0.01em] text-fg">{p.name}</span>
+        </span>
+      ))}
+      <span>partners</span>
     </span>
   );
 }

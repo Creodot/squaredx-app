@@ -59,8 +59,7 @@ body {
 
 /* Unconfirmed figures stay visible until signed off (see brief). */
 .tbc {
-  color: var(--color-warn);
-  text-decoration: underline dotted;
+  text-decoration: underline dotted color-mix(in srgb, var(--color-warn) 70%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
   cursor: help;
