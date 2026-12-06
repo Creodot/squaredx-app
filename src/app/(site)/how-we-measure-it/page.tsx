@@ -5,8 +5,6 @@ import { BracketCard } from "@/components/art/Cards";
 import { Stage } from "@/components/art/Stage";
 import { BookButton, Container } from "@/components/ui";
 
-export const ensureStatic = "navigation";
-
 const description =
   "How we measure the real effect of every promotion and price, find the right discount depth, and choose what to run next for revenue, margin or clearing stock.";
 

@@ -4,8 +4,6 @@ import { HeroCards } from "@/components/HeroVisual";
 import { BracketCard } from "@/components/art/Cards";
 import { Container, CtaRow, IndexLabel } from "@/components/ui";
 
-export const ensureStatic = "navigation";
-
 const description =
   "Squared X measures which promotions and prices make money for multi-market retailers, and puts the answers in the app their team plans in.";
 

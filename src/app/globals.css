@@ -143,3 +143,33 @@ body {
     --dot-y: 75%;
   }
 }
+
+.shimmer-text {
+  background-image: linear-gradient(90deg, #ececec 0%, #ececec 38%, #9a9a9a 50%, #ececec 62%, #ececec 100%);
+  background-size: 220% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 2.4s linear infinite;
+}
+
+@keyframes shimmer-text {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+
+.num-in {
+  display: inline-block;
+  animation: num-in 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes num-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}

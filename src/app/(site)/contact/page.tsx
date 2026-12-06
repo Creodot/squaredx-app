@@ -5,8 +5,6 @@ import { AppWindow, Stage } from "@/components/art/Stage";
 import { BookButton, Container, CtaRow, IndexLabel } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const ensureStatic = "navigation";
-
 const description =
   "Book twenty minutes and we will show you how we work out the next calendar on a range like yours.";
 

@@ -5,10 +5,8 @@ import { ArtTile, BracketCard, CarouselCard } from "@/components/art/Cards";
 import { CalendarGrid } from "@/components/art/CalendarGrid";
 import { Mark, Stage } from "@/components/art/Stage";
 import { Carousel } from "@/components/Carousel";
-import { HeroApp, ScenarioPage } from "@/components/HeroVisual";
+import { HeroApp, ScenarioApp } from "@/components/HeroVisual";
 import { BookButton, Container, Section, Tbc } from "@/components/ui";
-
-export const ensureStatic = "navigation";
 
 const page = {
   title: "Promotion and pricing optimisation for retailers",
@@ -79,11 +77,7 @@ export default function Home() {
         subtitle="in the app your team plans in"
         visual={
           <>
-            <Stage innerClassName="lg:py-24">
-              <div className="mx-auto max-w-[920px]">
-                <ScenarioPage />
-              </div>
-            </Stage>
+            <ScenarioApp />
             <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               <ArtTile art="measure" title="It measures" href="/how-we-measure-it#uplift">
                 Which promotions and prices made money across the whole range, and which quietly

@@ -1,5 +1,7 @@
 import { ogSize, renderOg } from "@/lib/og";
 
+export const dynamic = "force-static";
+
 export const alt = "About Squared X";
 export const size = ogSize;
 export const contentType = "image/png";

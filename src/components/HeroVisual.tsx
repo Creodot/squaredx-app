@@ -1,317 +1,39 @@
-import { Mark } from "./art/Stage";
+"use client";
+
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { appType, frame, muted, panel, pill, skincare, lip, Icon, Sidebar } from "./AppKit";
 import { FitScale } from "./FitScale";
+import { HeroChat } from "./HeroChat";
 
-const appType = "[font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif] text-[#ececec]";
-const muted = "text-[#9a9a9a]";
-const panel = "rounded-[14px] border border-[#2b2b2b] bg-[#222]";
-const pill = "inline-flex h-9 items-center gap-2 rounded-full bg-[#ececec] px-4 text-[13.5px] font-medium text-[#181818]";
-const skincare = "#3987e5";
-const lip = "#d95926";
-
-const icons = {
-  pen: (
-    <>
-      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-      <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
-    </>
-  ),
-  dashboard: (
-    <>
-      <rect width="7" height="9" x="3" y="3" rx="1" />
-      <rect width="7" height="5" x="14" y="3" rx="1" />
-      <rect width="7" height="9" x="14" y="12" rx="1" />
-      <rect width="7" height="5" x="3" y="16" rx="1" />
-    </>
-  ),
-  radio: (
-    <>
-      <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
-      <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
-      <circle cx="12" cy="12" r="2" />
-      <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
-      <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
-    </>
-  ),
-  flask: (
-    <>
-      <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
-      <path d="M8.5 2h7" />
-      <path d="M7 16h10" />
-    </>
-  ),
-  search: (
-    <>
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.3-4.3" />
-    </>
-  ),
-  panel: (
-    <>
-      <rect width="18" height="18" x="3" y="3" rx="2" />
-      <path d="M9 3v18" />
-    </>
-  ),
-  chevron: <path d="m6 9 6 6 6-6" />,
-  arrow: (
-    <>
-      <path d="M7 7h10v10" />
-      <path d="M7 17 17 7" />
-    </>
-  ),
-  plus: (
-    <>
-      <path d="M5 12h14" />
-      <path d="M12 5v14" />
-    </>
-  ),
-  reset: (
-    <>
-      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-      <path d="M3 3v5h5" />
-    </>
-  ),
-  save: (
-    <>
-      <circle cx="12" cy="12" r="10" />
-      <path d="M8 12h8" />
-      <path d="M12 8v8" />
-    </>
-  ),
-  sun: (
-    <>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-    </>
-  ),
-  moon: <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />,
-  filter: <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />,
-  list: <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />,
-  board: (
-    <>
-      <rect width="5" height="18" x="3" y="3" rx="1.5" />
-      <rect width="5" height="12" x="10" y="3" rx="1.5" />
-      <rect width="5" height="15" x="17" y="3" rx="1.5" />
-    </>
-  ),
-  calendar: (
-    <>
-      <path d="M8 2v4M16 2v4" />
-      <rect width="18" height="18" x="3" y="4" rx="2" />
-      <path d="M3 10h18" />
-    </>
-  ),
-};
-
-type IconName = keyof typeof icons;
-
-function Icon({ name, className = "size-4", stroke = 2 }: { name: IconName; className?: string; stroke?: number }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={stroke}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={`shrink-0 ${className}`}
-    >
-      {icons[name]}
-    </svg>
-  );
-}
-
-const nav: [IconName, string][] = [
-  ["pen", "New chat"],
-  ["dashboard", "Dashboard"],
-  ["radio", "Live Campaigns"],
-  ["flask", "Promo Optimisation"],
-];
-
-function Sidebar() {
-  return (
-    <aside className="flex w-[280px] shrink-0 flex-col rounded-2xl border border-[oklch(0.275_0_0)] bg-[oklch(0.244_0_0)] px-2.5">
-      <div className="flex items-center gap-0.5 pt-4 pr-1 pb-2.5 pl-2.5">
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <span className="flex size-[26px] items-center justify-center rounded-[7px] bg-[#ececec] text-[#181818]">
-            <Mark className="w-[15px]" />
-          </span>
-          <span className="text-[15px] leading-6 font-semibold tracking-[-0.01em]">Squared X</span>
-          <Icon name="chevron" className={`size-3.5 ${muted}`} />
-        </div>
-        {(["search", "panel"] as const).map((n) => (
-          <span key={n} className={`flex size-8 items-center justify-center ${muted}`}>
-            <Icon name={n} className="size-[17px]" stroke={1.8} />
-          </span>
-        ))}
-      </div>
-      <nav className="flex flex-col gap-px">
-        {nav.map(([icon, label]) => (
-          <span
-            key={label}
-            className={`flex h-9 items-center gap-3 rounded-[10px] px-2.5 text-[14.5px] ${icon === "flask" ? "bg-[oklch(0.31_0_0)]" : ""}`}
-          >
-            <Icon name={icon} className="size-[17px]" stroke={1.8} />
-            {label}
-          </span>
-        ))}
-      </nav>
-      <p className={`px-2.5 pt-[22px] pb-1.5 text-[14.5px] leading-5 ${muted}`}>Recents</p>
-      <p className="truncate px-2.5 py-1.5 text-[14.5px] text-[#ececec]/85">Which skincare lines should we promote in May?</p>
-      <div className="flex-1" />
-      <div className="flex items-center gap-2.5 pt-2.5 pr-1 pb-3.5 pl-2.5">
-        <span className="flex size-[26px] items-center justify-center rounded-full bg-[#ececec] text-[10px] font-semibold text-[#181818]">
-          A
-        </span>
-        <span className="flex-1 truncate text-[14.5px] text-[#ececec]/85">Alex Morgan</span>
-        <span className="relative flex h-8 w-[60px] items-center justify-between rounded-full bg-[#2f2f2f] px-2">
-          <span className="absolute top-[3px] right-[3px] size-[26px] rounded-full bg-[#3a3a3a] shadow-[0_1px_3px_rgb(0_0_0/0.5)]" />
-          <Icon name="sun" className={`relative size-4 ${muted}`} />
-          <Icon name="moon" className="relative size-4" />
-        </span>
-      </div>
-    </aside>
-  );
-}
-
-type Campaign = { name: string; dates: string; saved: number; countries: string[]; margin?: [string, string] };
-
-const columns: { label: string; dot: string; campaigns: Campaign[] }[] = [
-  {
-    label: "Draft",
-    dot: "border-[1.5px] border-[#9a9a9a]/70",
-    campaigns: [
-      { name: "SPF launch", dates: "12 May – 18 May", saved: 2, countries: ["ARE", "SAU"] },
-      { name: "Night care", dates: "19 May – 25 May", saved: 1, countries: ["GBR"] },
-    ],
-  },
-  {
-    label: "Live",
-    dot: "bg-emerald-500",
-    campaigns: [
-      { name: "Spring skincare", dates: "1 May – 7 May", saved: 2, countries: ["ARE", "SAU"], margin: ["121k", "46%"] },
-      { name: "Lip edit", dates: "3 May – 9 May", saved: 2, countries: ["GBR"], margin: ["98k", "44%"] },
-    ],
-  },
-  {
-    label: "Completed",
-    dot: "bg-[#9a9a9a]",
-    campaigns: [
-      { name: "Gifting edit", dates: "13 Apr – 19 Apr", saved: 3, countries: ["ARE", "SAU", "GBR"], margin: ["138k", "47%"] },
-      { name: "Body care reset", dates: "30 Mar – 5 Apr", saved: 2, countries: ["SAU"], margin: ["142k", "45%"] },
-    ],
-  },
-];
-
-function CampaignCard({ c }: { c: Campaign }) {
-  return (
-    <div className={`relative p-4 ${panel}`}>
-      <span className={`absolute top-2.5 right-2.5 flex size-8 items-center justify-center ${muted}`}>
-        <Icon name="arrow" />
-      </span>
-      <p className="truncate pr-10 text-[14.5px] font-medium">{c.name}</p>
-      <p className={`mt-0.5 text-[12.5px] ${muted}`}>
-        {c.dates} · 7 days · {c.saved} saved
-      </p>
-      <div className="mt-3.5 flex items-center justify-between gap-3">
-        <span className="flex gap-1">
-          {c.countries.map((x) => (
-            <span
-              key={x}
-              className="flex h-[22px] items-center rounded-md bg-[#2f2f2f] px-1.5 text-[11.5px] font-medium tracking-wide text-[#ececec]/75"
-            >
-              {x}
-            </span>
-          ))}
-        </span>
-        <span className="flex items-center gap-1.5 text-xs text-[#ececec]/80">
-          <span className="flex gap-[3px]">
-            {[skincare, lip].map((color) => (
-              <span key={color} className="size-[7px] rounded-full" style={{ backgroundColor: color }} />
-            ))}
-          </span>
-          2
-        </span>
-      </div>
-      {c.margin && (
-        <div className="mt-3.5 flex items-baseline gap-2 border-t border-[#2b2b2b] pt-3">
-          <span className="text-[20px] leading-none font-medium tracking-[-0.02em] tabular-nums">{c.margin[0]}</span>
-          <span className={`text-[12.5px] ${muted}`}>expected margin · {c.margin[1]}</span>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function Board() {
-  return (
-    <div className="min-w-0 flex-1 pt-5 pr-6 pl-8">
-      <div className="flex items-center justify-between gap-4 pb-5">
-        <div>
-          <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Promo Optimisation</h2>
-          <p className={`mt-1 text-[13.5px] ${muted}`}>6 campaigns · 2 drafts, 2 live, 2 completed</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-0.5">
-            {(["list", "board", "calendar"] as const).map((v) => (
-              <span
-                key={v}
-                className={`flex h-8 items-center gap-2 rounded-[10px] px-3 text-[13.5px] capitalize ${v === "board" ? "bg-[#303030]" : muted}`}
-              >
-                <Icon name={v} className="size-3.5" />
-                {v}
-              </span>
-            ))}
-          </div>
-          <span className={pill}>
-            <Icon name="plus" />
-            New campaign
-          </span>
-        </div>
-      </div>
-      <div className="flex justify-end pb-4">
-        <span className={`flex h-9 w-[260px] items-center gap-2.5 rounded-[10px] bg-[#2f2f2f] px-3 text-[13.5px] ${muted}`}>
-          <Icon name="search" />
-          Search campaigns
-        </span>
-      </div>
-      <div className="grid grid-cols-3 items-start gap-4">
-        {columns.map((col) => (
-          <div key={col.label} className="flex min-w-0 flex-col gap-2.5">
-            <div className="flex h-8 items-center gap-2 px-1">
-              <span className={`size-[7px] rounded-full ${col.dot}`} />
-              <span className="text-[14px] font-medium">{col.label}</span>
-              <span className={`flex-1 text-[13px] tabular-nums ${muted}`}>{col.campaigns.length}</span>
-              {col.label === "Draft" && <Icon name="plus" className={`mr-1.5 size-4 ${muted}`} />}
-            </div>
-            {col.campaigns.map((c) => (
-              <CampaignCard key={c.name} c={c} />
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function HeroApp() {
+function AppShot({ children, shown, tilt }: { children: ReactNode; shown: number; tilt?: boolean }) {
   return (
     <div aria-hidden className="relative overflow-y-clip">
-      <FitScale width={1180} height={860} shown={0.68}>
-        <div
-          className={`flex h-[860px] overflow-hidden rounded-[28px] border-[1.5px] border-white/15 bg-[#181818] p-2 ${appType}`}
-        >
-          <Sidebar />
-          <Board />
-        </div>
+      <FitScale width={1180} height={860} shown={shown} tilt={tilt}>
+        {children}
       </FitScale>
       <div className="pointer-events-none absolute -inset-x-5 bottom-0 h-2/5 sm:-inset-x-8 bg-[linear-gradient(to_bottom,transparent,#0b0b0c_90%)]" />
     </div>
   );
 }
 
+export function HeroApp() {
+  return (
+    <AppShot shown={0.68}>
+      <HeroChat />
+    </AppShot>
+  );
+}
+
 const xs = [10.7, 17.1, 25.7, 32.1, 40.7, 47.1, 55.7, 62.1, 70.7, 77.1, 85.7, 92.1];
 const radii = [10, 10, 9, 9, 8, 8, 6.5, 6.5, 5, 5, 3.5, 3.5];
-const picked = 3;
+const picks = [
+  { i: 3, margin: "148k", pct: "41%", sales: "362k", split: "46%" },
+  { i: 5, margin: "151k", pct: "44%", sales: "343k", split: "49%" },
+  { i: 7, margin: "144k", pct: "47%", sales: "318k", split: "53%" },
+  { i: 1, margin: "139k", pct: "37%", sales: "389k", split: "42%" },
+] as const;
+type Pick = (typeof picks)[number];
+const glide = "duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]";
 const series = [
   { name: "SKINCARE", color: skincare, ys: [58.4, 50.7, 56, 49, 57, 50.8, 61.6, 56.1, 69.6, 64.9, 81.2, 77.2] },
   { name: "LIP", color: lip, ys: [31.1, 21.9, 28.1, 19.8, 29.4, 22, 34.8, 28.3, 44.4, 38.8, 58.3, 53.5] },
@@ -321,7 +43,7 @@ const yTicks = ["80k", "70k", "60k", "50k", "40k"];
 const tick = "absolute text-[11px] text-[#898781] tabular-nums";
 const axisTitle = "text-[12px] font-medium text-[#898781]";
 
-function Bubbles() {
+function Bubbles({ pick, shown }: { pick: number; shown: boolean }) {
   return (
     <svg className="absolute inset-0 size-full overflow-visible">
       <rect width="100%" height="100%" fill="none" stroke="#2c2c2a" />
@@ -331,43 +53,51 @@ function Bubbles() {
       {xTicks.map((t, i) => (
         <line key={t} x1={`${i * 17.86}%`} x2={`${i * 17.86}%`} y1="0" y2="100%" stroke="#2c2c2a" />
       ))}
-      {series.map((s) =>
+      {series.map((s, si) =>
         s.ys.map((y, i) => (
-          <circle
+          <g
             key={`${s.name}${i}`}
-            cx={`${xs[i]}%`}
-            cy={`${y}%`}
-            r={radii[i]}
-            fill={s.color}
-            fillOpacity={i === picked ? 0.85 : 0.5}
-            stroke={i === picked ? "#fff" : s.color}
-            strokeOpacity={i === picked ? 1 : 0.9}
-            strokeWidth={i === picked ? 1.5 : 1}
-          />
+            className={`transition-transform ${glide} [transform-box:fill-box] [transform-origin:center]`}
+            style={{ transform: `scale(${shown ? 1 : 0})`, transitionDelay: `${400 + i * 45 + si * 120}ms` }}
+          >
+            <circle
+              cx={`${xs[i]}%`}
+              cy={`${y}%`}
+              r={radii[i]}
+              fill={s.color}
+              stroke={s.color}
+              className="transition-[fill-opacity] duration-500"
+              style={{ fillOpacity: i === pick ? 0.9 : 0.5, strokeOpacity: 0.9 }}
+            />
+          </g>
         )),
       )}
-      {series.map((s) => (
-        <text
-          key={s.name}
-          x={`${xs[picked]}%`}
-          y={`${s.ys[picked]}%`}
-          dx={-radii[picked] - 6}
-          dy="0.35em"
-          textAnchor="end"
-          fill={s.color}
-          stroke="#222"
-          strokeWidth={3}
-          paintOrder="stroke"
-          className="text-[12px] font-semibold"
-        >
-          {s.name}
-        </text>
-      ))}
     </svg>
   );
 }
 
-function Explorer({ className }: { className: string }) {
+function Picked({ pick }: { pick: number }) {
+  const r = radii[pick];
+  return series.map((s) => {
+    const at = { left: `${xs[pick]}%`, top: `${s.ys[pick]}%` };
+    return (
+      <Fragment key={s.name}>
+        <span
+          className={`absolute rounded-full border-[1.5px] border-white transition-all ${glide}`}
+          style={{ ...at, width: r * 2 + 3, height: r * 2 + 3, transform: "translate(-50%, -50%)" }}
+        />
+        <span
+          className={`absolute text-[12px] font-semibold whitespace-nowrap transition-all [text-shadow:0_0_3px_#222,0_0_3px_#222,0_0_3px_#222] ${glide}`}
+          style={{ ...at, color: s.color, transform: `translate(calc(-100% - ${r + 7}px), -50%)` }}
+        >
+          {s.name}
+        </span>
+      </Fragment>
+    );
+  });
+}
+
+function Explorer({ className, pick = picks[0].i, shown = true }: { className: string; pick?: number; shown?: boolean }) {
   return (
     <section className={`flex flex-col px-5 pt-5 pb-4 ${panel} ${className}`}>
       <div className="flex items-start justify-between gap-4">
@@ -397,7 +127,8 @@ function Explorer({ className }: { className: string }) {
               {t}
             </span>
           ))}
-          <Bubbles />
+          <Bubbles pick={pick} shown={shown} />
+          <Picked pick={pick} />
         </div>
       </div>
       <p className={`mt-8 text-center ${axisTitle}`}>Margin %</p>
@@ -412,7 +143,7 @@ function Explorer({ className }: { className: string }) {
   );
 }
 
-function Scenario({ className }: { className: string }) {
+function Scenario({ className, pick = picks[0] }: { className: string; pick?: Pick }) {
   return (
     <section className={`flex flex-col gap-4 p-5 ${panel} ${className}`}>
       <div className="-mt-1 -mr-1.5 flex items-center justify-between">
@@ -427,15 +158,20 @@ function Scenario({ className }: { className: string }) {
       </div>
       <div>
         <p className={`flex items-baseline gap-2.5 text-[13px] ${muted}`}>
-          <span className="text-[32px] leading-none font-medium tracking-[-0.02em] text-[#ececec] tabular-nums">148k</span>
-          margin · 41%
+          <span key={pick.margin} className="num-in text-[32px] leading-none font-medium tracking-[-0.02em] text-[#ececec] tabular-nums">
+            {pick.margin}
+          </span>
+          margin · <span key={pick.pct} className="num-in">{pick.pct}</span>
         </p>
         <p className={`mt-2.5 text-[13px] ${muted}`}>
-          <span className="text-[14.5px] font-medium text-[#ececec] tabular-nums">362k</span> net sales
+          <span key={pick.sales} className="num-in text-[14.5px] font-medium text-[#ececec] tabular-nums">
+            {pick.sales}
+          </span>{" "}
+          net sales
         </p>
       </div>
       <div className="flex h-1.5 gap-0.5 overflow-hidden rounded opacity-90">
-        <span className="w-[46%]" style={{ backgroundColor: skincare }} />
+        <span className={`transition-[width] ${glide}`} style={{ width: pick.split, backgroundColor: skincare }} />
         <span className="flex-1" style={{ backgroundColor: lip }} />
       </div>
       <span className={`mt-1 w-full justify-center ${pill}`}>
@@ -492,46 +228,119 @@ function SavedCard({ s }: { s: (typeof saved)[number] }) {
   );
 }
 
-export function ScenarioPage() {
+const shots = {
+  wide: [590, 408, 1],
+  explorer: [745, 300, 1.5],
+  current: [489, 640, 1.75],
+  saved: [905, 640, 1.6],
+} as const;
+
+const reel: { shot: keyof typeof shots; pick: number; hold: number }[] = [
+  { shot: "wide", pick: 0, hold: 2600 },
+  { shot: "explorer", pick: 0, hold: 1700 },
+  { shot: "explorer", pick: 1, hold: 1900 },
+  { shot: "explorer", pick: 2, hold: 1900 },
+  { shot: "current", pick: 3, hold: 2800 },
+  { shot: "saved", pick: 3, hold: 2600 },
+];
+
+function camera([x, y, s]: (typeof shots)[keyof typeof shots]) {
+  const view = [1180, 860 * 0.95];
+  const clamp = (v: number, size: number, full: number) => Math.min(Math.max(v, size / 2 / s), full - size / 2 / s);
+  const fx = clamp(x, view[0], 1180);
+  const fy = clamp(y, view[1], 860);
+  return `translate(${view[0] / 2 - s * fx}px, ${view[1] / 2 - s * fy}px) scale(${s})`;
+}
+
+export function ScenarioApp() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0;
+    let at = 0;
+    const next = () => {
+      timer = window.setTimeout(() => {
+        at = (at + 1) % reel.length;
+        setStep(at);
+        next();
+      }, reel[at].hold);
+    };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer);
+        if (!entry.isIntersecting) return;
+        setShown(true);
+        if (!still) next();
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    return () => {
+      clearTimeout(timer);
+      io.disconnect();
+    };
+  }, []);
+  const frameNow = reel[step];
+  const pick = picks[frameNow.pick];
   return (
-    <div aria-hidden className={`overflow-hidden rounded-[22px] border-[1.5px] border-white/15 bg-[#181818] p-4 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.95)] sm:p-6 ${appType}`}>
-      <div className="flex items-center gap-3">
-        <Icon name="chevron" className={`size-4 rotate-90 ${muted}`} />
-        <div>
-          <p className="text-[19px] font-semibold tracking-[-0.01em]">Spring skincare</p>
-          <p className={`text-[12.5px] ${muted}`}>ARE, SAU · 1–7 May</p>
-        </div>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-[12.5px]">
-        <span className="rounded-full bg-[#2f2f2f] px-3 py-1">All</span>
-        {series.map((s) => (
-          <span key={s.name} className="flex items-center gap-1.5 px-2 py-1">
-            <span className="size-2 rounded-full" style={{ backgroundColor: s.color }} />
-            {s.name}
-          </span>
-        ))}
-      </div>
-      <Explorer className="mt-4 h-[300px] sm:h-[340px]" />
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <Scenario className="h-full" />
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <p className="text-[14px] font-semibold">
-              Saved scenarios <span className={`font-normal ${muted}`}>· 2</span>
-            </p>
-            <span className="flex gap-1 text-[12px]">
-              <span className="rounded-lg bg-[#2f2f2f] px-2.5 py-1">Margin</span>
-              <span className={`px-2.5 py-1 ${muted}`}>Margin %</span>
-              <span className={`hidden px-2.5 py-1 sm:inline ${muted}`}>Net sales</span>
-            </span>
+    <div
+      ref={ref}
+      className="transition-[opacity,transform] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+      style={{ opacity: shown ? 1 : 0, transform: shown ? "none" : "translateY(56px) scale(0.96)" }}
+    >
+      <AppShot shown={0.95} tilt={false}>
+        <div className="h-[860px] overflow-hidden rounded-[28px]">
+          <div
+            className={`origin-top-left transition-transform duration-[1800ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${frame}`}
+            style={{ transform: camera(shots[frameNow.shot]) }}
+          >
+            <Sidebar active="Promo Optimisation" recents={["Which skincare lines should we promote in May?"]} />
+            <div className="min-w-0 flex-1 px-8 pt-6">
+              <div className="flex items-center gap-3">
+                <Icon name="chevron" className={`size-4 rotate-90 ${muted}`} />
+                <div>
+                  <p className="text-[19px] font-semibold tracking-[-0.01em]">Spring skincare</p>
+                  <p className={`text-[12.5px] ${muted}`}>ARE, SAU · 1–7 May</p>
+                </div>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-[12.5px]">
+                <span className="rounded-full bg-[#2f2f2f] px-3 py-1">All</span>
+                {series.map((s) => (
+                  <span key={s.name} className="flex items-center gap-1.5 px-2 py-1">
+                    <span className="size-2 rounded-full" style={{ backgroundColor: s.color }} />
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+              <Explorer className="mt-4 h-[340px]" pick={pick.i} shown={shown} />
+              <div className="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-4">
+                <Scenario className="h-full" pick={pick} />
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-[14px] font-semibold">
+                      Saved scenarios <span className={`font-normal ${muted}`}>· 2</span>
+                    </p>
+                    <span className="flex gap-1 text-[12px]">
+                      <span className="rounded-lg bg-[#2f2f2f] px-2.5 py-1">Margin</span>
+                      <span className={`px-2.5 py-1 ${muted}`}>Margin %</span>
+                      <span className={`px-2.5 py-1 ${muted}`}>Net sales</span>
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {saved.map((s) => (
+                      <SavedCard key={s.id} s={s} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {saved.map((s) => (
-              <SavedCard key={s.id} s={s} />
-            ))}
-          </div>
         </div>
-      </div>
+      </AppShot>
     </div>
   );
 }
