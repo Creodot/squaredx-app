@@ -345,7 +345,7 @@ function Stockout() {
   );
 }
 
-const illustrations = {
+export const illustrations = {
   depth: Depth,
   shift: Shift,
   margin: MarginTrio,
@@ -369,8 +369,3 @@ const illustrations = {
 } as const;
 
 export type IllustrationName = keyof typeof illustrations;
-
-export function Illustration({ name }: { name: IllustrationName }) {
-  const Art = illustrations[name];
-  return <Art />;
-}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Illustration, type IllustrationName } from "./Illustrations";
+import type { IllustrationName } from "./Illustrations";
+import { LazyIllustration } from "./LazyIllustration";
 
 export function BracketCard({
   index,
@@ -21,7 +22,7 @@ export function BracketCard({
       <span className="num text-xs text-faint">{index}</span>
       <div className="flex flex-1 items-center justify-center py-5">
         <div className="w-full max-w-[400px] opacity-90 transition-opacity group-hover:opacity-100">
-          <Illustration name={art} />
+          <LazyIllustration name={art} />
         </div>
       </div>
       <h3 className="balance text-lg leading-snug text-fg">{title}</h3>
@@ -45,7 +46,7 @@ export function ArtTile({
   return (
     <div>
       <div className="overflow-hidden rounded-xl bg-panel-2 p-4">
-        <Illustration name={art} />
+        <LazyIllustration name={art} />
       </div>
       <h3 className="mt-6 text-xl text-fg">{title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{children}</p>
@@ -71,7 +72,7 @@ export function CarouselCard({
         <h3 className="balance min-h-[2.5em] text-[1.45rem] leading-[1.25] tracking-[-0.015em] text-fg sm:text-[1.6rem]">{title}</h3>
         <p className="balance mt-3 min-h-[2.8em] text-[1.2rem] leading-[1.4] text-muted">{text}</p>
         <div className="absolute inset-x-5 bottom-5 opacity-90 transition-opacity group-hover:opacity-100">
-          <Illustration name={art} />
+          <LazyIllustration name={art} />
         </div>
       </Link>
     </li>

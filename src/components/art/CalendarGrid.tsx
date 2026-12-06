@@ -1,3 +1,7 @@
+"use client";
+
+import { useNear } from "../useNear";
+
 const size = 18;
 const step = 26;
 const cols = 64;
@@ -69,36 +73,41 @@ const css = `
 `;
 
 export function CalendarGrid({ className }: { className: string }) {
+  const [ref, near] = useNear<HTMLDivElement>();
+
   return (
     <div
+      ref={ref}
       aria-hidden
       className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}
     >
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        width={width}
-        height={height}
-        className="absolute top-1/2 left-1/2 max-w-none -translate-1/2"
-      >
-        <style>{css}</style>
-        {layers.map((layer) => (
-          <path key={layer.opacity} d={layer.d} fill="#ffffff" fillOpacity={layer.opacity} />
-        ))}
-        {cells.map((cell, i) => (
-          <rect
-            key={i}
-            className="cal-tw"
-            style={cell.style}
-            x={cell.x}
-            y={cell.y}
-            width={size}
-            height={size}
-            rx={4}
-            fill="#ffffff"
-            fillOpacity={cell.opacity}
-          />
-        ))}
-      </svg>
+      {near && (
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          width={width}
+          height={height}
+          className="absolute top-1/2 left-1/2 max-w-none -translate-1/2"
+        >
+          <style>{css}</style>
+          {layers.map((layer) => (
+            <path key={layer.opacity} d={layer.d} fill="#ffffff" fillOpacity={layer.opacity} />
+          ))}
+          {cells.map((cell, i) => (
+            <rect
+              key={i}
+              className="cal-tw"
+              style={cell.style}
+              x={cell.x}
+              y={cell.y}
+              width={size}
+              height={size}
+              rx={4}
+              fill="#ffffff"
+              fillOpacity={cell.opacity}
+            />
+          ))}
+        </svg>
+      )}
     </div>
   );
 }
